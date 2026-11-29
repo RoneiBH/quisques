@@ -535,40 +535,14 @@
 
                 </div>
             </div>
-        </section>
-
         <!-- ============================================================== -->
-        <!-- ABA 2: PRODUTOS & CONTROLE DE ESTOQUE                          -->
+        <!-- RESUMO FINANCEIRO E RELATÓRIOS INTEGRADO À FRENTE DE CAIXA -->
         <!-- ============================================================== -->
-        <section id="view-produtos" class="view-section hidden space-y-4">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-base sm:text-lg font-black text-white">Produtos & Controle de Estoque</h2>
-                    <p class="text-xs text-slate-400">Gerencie preços, categorias, reposições de mercadorias, combos e promoções.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openComboPromoModal()" class="px-4 py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 font-black text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i class="fa-solid fa-tags"></i>
-                        <span>+ Combo / Promoção</span>
-                    </button>
-                    <button onclick="openProductModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 transition-all">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Novo Produto</span>
-                    </button>
-                </div>
-            </div>
-
-            <div id="stock-category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-            <div id="stock-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-        </section>
-
-        <!-- ============================================================== -->
-        <!-- ABA 3: CAIXA & RELATÓRIOS                                      -->
-        <!-- ============================================================== -->
-        <section id="view-relatorios" class="view-section hidden space-y-4">
+        <section id="reports-inline" class="space-y-4 mt-6 pt-5 border-t border-slate-800 scroll-mt-24">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-base sm:text-lg font-black text-white">Caixa & Relatórios Gerenciais</h2>
+                    <div class="flex items-center gap-2 mb-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span><span class="text-[10px] font-black uppercase tracking-[0.18em] text-amber-400">Painel gerencial</span></div>
+                    <h2 class="text-base sm:text-lg font-black text-white">Caixa & Relatórios</h2>
                     <p class="text-xs text-slate-400">Conferência por data, operador, meios de pagamento e horários de pico.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -659,6 +633,35 @@
                 </div>
             </div>
         </section>
+
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- ABA 2: PRODUTOS & CONTROLE DE ESTOQUE                          -->
+        <!-- ============================================================== -->
+        <section id="view-produtos" class="view-section hidden space-y-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-black text-white">Produtos & Controle de Estoque</h2>
+                    <p class="text-xs text-slate-400">Gerencie preços, categorias, reposições de mercadorias, combos e promoções.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openComboPromoModal()" class="px-4 py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 font-black text-xs flex items-center justify-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-tags"></i>
+                        <span>+ Combo / Promoção</span>
+                    </button>
+                    <button onclick="openProductModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Novo Produto</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="stock-category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            <div id="stock-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </section>
+
+
 
         <!-- ============================================================== -->
         <!-- ABA 4: EQUIPE & REGRAS DE SEGURANÇA                            -->
@@ -1117,6 +1120,10 @@
             setTxt('header-subtitle', `TECH PEREIRA BH • ${isAdmin ? 'Torre de Controle' : 'Frente de Caixa'}`);
 
             // Abas restritas ao administrador
+            // O painel financeiro permanece integrado à tela, mas restrito ao administrador.
+            const inlineReports = document.getElementById('reports-inline');
+            if (inlineReports) inlineReports.classList.toggle('hidden', !isAdmin);
+
             ['nav-tab-produtos', 'nav-tab-relatorios', 'nav-tab-equipe', 'mob-tab-produtos', 'mob-tab-relatorios', 'mob-tab-equipe'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle('hidden', !isAdmin);
@@ -1224,6 +1231,8 @@
         function switchTab(tabName) {
             const user = getCurrentUser();
             const isAdmin = user && user.role === 'admin';
+            const openInlineReports = tabName === 'relatorios';
+            if (openInlineReports) tabName = 'pdv';
             if (!isAdmin && tabName !== 'pdv') tabName = 'pdv';
 
             document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
@@ -1242,14 +1251,20 @@
                 renderPDVProducts();
                 renderCart();
                 renderRealtimeSalesHistory();
-                if (isAdmin) renderAdminMonitorPanel();
+                if (isAdmin) {
+                    renderAdminMonitorPanel();
+                    const reportDate = document.getElementById('report-filter-date');
+                    if (reportDate && !reportDate.value) reportDate.value = getTodayStr();
+                    populateReportOperatorSelect();
+                    renderReports();
+                    if (openInlineReports) {
+                        document.getElementById('reports-inline')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
             } else if (tabName === 'produtos') {
                 renderStockPage();
             } else if (tabName === 'relatorios') {
-                const dInput = document.getElementById('report-filter-date');
-                if (dInput && !dInput.value) dInput.value = getTodayStr();
-                populateReportOperatorSelect();
-                renderReports();
+                // Compatibilidade: a área de relatórios agora fica dentro da Frente de Caixa.
             } else if (tabName === 'equipe') {
                 renderUsersGrid();
                 const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
@@ -3248,9 +3263,6 @@
         }
 
         // Cards dos Operadores com Caixa Aberto (ONLINE)
-        renderLowDemandPromoCard();
-        renderWeeklyScheduleCard();
-
         const lowerGrid = document.getElementById('admin-lower-cards-grid');
         const secOpsBox = document.getElementById('admin-sec-operators');
         const opsGrid = document.getElementById('admin-operators-monitor-grid');
@@ -3323,10 +3335,13 @@
                                 <button type="button" onclick="toggleOperatorShift('${op.id}')" class="py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 font-bold text-xs">Fechar Turno</button>
                             </div>
                         </div>
-                `;
+                    `;
                 }).join('');
             }
         }
+
+        renderLowDemandPromoCard();
+        renderWeeklyScheduleCard();
     }
 
     function resolveRefundRequest(refundId, approved) {
