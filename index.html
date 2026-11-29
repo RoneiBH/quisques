@@ -3248,6 +3248,9 @@
         }
 
         // Cards dos Operadores com Caixa Aberto (ONLINE)
+        renderLowDemandPromoCard();
+        renderWeeklyScheduleCard();
+
         const lowerGrid = document.getElementById('admin-lower-cards-grid');
         const secOpsBox = document.getElementById('admin-sec-operators');
         const opsGrid = document.getElementById('admin-operators-monitor-grid');
@@ -3320,13 +3323,10 @@
                                 <button type="button" onclick="toggleOperatorShift('${op.id}')" class="py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 font-bold text-xs">Fechar Turno</button>
                             </div>
                         </div>
-                    `;
+                `;
                 }).join('');
             }
         }
-
-        renderLowDemandPromoCard();
-        renderWeeklyScheduleCard();
     }
 
     function resolveRefundRequest(refundId, approved) {
