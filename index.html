@@ -458,7 +458,7 @@
                             </div>
                         </div>
 
-                        <!-- Faixa Superior de 4 KPIs (No Mobile: Faturamento + Alertas visíveis; Estorno + Ticket Médio encolhíveis) -->
+                        <!-- Faixa Superior de 4 KPIs -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
                             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
                                 <div class="min-w-0">
@@ -471,7 +471,7 @@
                                 </div>
                             </div>
 
-                            <div id="admin-kpi-refund-req-card" onclick="openPendingRefundsModal()" title="Clique para gerenciar solicitações de estorno" class="admin-mobile-collapsible hidden sm:flex cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 items-center justify-between gap-3 transition-all">
+                            <div id="admin-kpi-refund-req-card" onclick="openPendingRefundsModal()" title="Clique para gerenciar solicitações de estorno" class="cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all">
                                 <div class="min-w-0">
                                     <span id="admin-kpi-refund-req-label" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Solicitação de Estorno</span>
                                     <strong id="admin-kpi-refund-req-total" class="text-lg sm:text-xl font-black text-slate-200 block truncate mt-0.5">0 pendente(s)</strong>
@@ -482,7 +482,7 @@
                                 </div>
                             </div>
 
-                            <div id="admin-kpi-ticket-card" class="admin-mobile-collapsible hidden sm:flex bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 items-center justify-between gap-3 transition-all">
+                            <div id="admin-kpi-ticket-card" class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all">
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <span id="admin-kpi-month-label" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ticket Médio (Dia)</span>
@@ -511,23 +511,12 @@
                             </div>
                         </div>
 
-                        <!-- Atalho Mobile para Mostrar / Ocultar Detalhes Secundários -->
-                        <div class="sm:hidden">
-                            <button id="btn-toggle-mobile-admin-details" type="button" onclick="toggleMobileAdminDetails()" class="w-full py-2.5 px-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700/90 text-xs font-extrabold text-amber-400 flex items-center justify-between transition-all shadow-md">
-                                <span class="flex items-center gap-2">
-                                    <i id="mobile-admin-details-icon" class="fa-solid fa-eye"></i>
-                                    <span id="mobile-admin-details-label">Mostrar mais informações (Estornos, Ticket, Gráficos)</span>
-                                </span>
-                                <i id="mobile-admin-details-chevron" class="fa-solid fa-chevron-down text-[11px] transition-transform"></i>
-                            </button>
-                        </div>
-
                         <!-- Operadores & Turnos Ativos -->
                         <div id="admin-lower-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch w-full">
                             <div id="admin-sec-operators" class="w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-start gap-3 transition-all">
                                 <div class="flex items-center justify-between gap-3 shrink-0">
                                     <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-users mr-1.5"></i>OPERADORES & CAIXA</span>
-                                    <span class="text-[11px] text-slate-400 hidden sm:inline">Clique em Auditar para ver vendas</span>
+                                    <span class="text-[11px] text-slate-400">Clique em Auditar para ver vendas</span>
                                 </div>
                                 <div id="admin-operators-monitor-grid" class="grid grid-cols-1 gap-3 items-start flex-1 max-h-[260px] overflow-y-auto pr-1">
                                     <!-- Preenchido via JS -->
@@ -535,7 +524,18 @@
                             </div>
 
                             <!-- Card Automático (Ciclo de 7 dias): Sugestão de Promoção para Baixa Demanda -->
-                            <div id="admin-low-demand-promo-card" class="admin-mobile-collapsible hidden w-full bg-slate-900 border border-purple-500/40 rounded-2xl p-4 flex flex-col justify-start gap-3 shadow-lg shadow-purple-500/5 transition-all">
+                            <div id="admin-low-demand-promo-card" class="hidden w-full bg-slate-900 border border-purple-500/40 rounded-2xl p-4 flex flex-col justify-start gap-3 shadow-lg shadow-purple-500/5 transition-all">
+                                <div class="flex items-center justify-between gap-2 shrink-0">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="w-7 h-7 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs shrink-0">
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-300 block truncate">SUGESTÃO DE PROMOÇÃO</span>
+                                            <span id="admin-low-demand-cycle-info" class="text-[11px] text-slate-400 block truncate">Análise automática a cada 7 dias</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="runWeeklyLowDemandCheck(true)" title="Forçar nova análise dos últimos 7 dias" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold flex items-center gap-1 shrink-0 transition-all">
                                         <i class="fa-solid fa-rotate text-[10px]"></i>
                                         <span>Rechecar</span>
                                     </button>
@@ -546,7 +546,7 @@
                             </div>
 
                             <!-- Card Escala Semanal da Equipe -->
-                            <div id="admin-weekly-schedule-card" class="admin-mobile-collapsible hidden sm:flex w-full bg-slate-900 border border-sky-500/40 rounded-2xl p-4 flex-col justify-start gap-3 shadow-lg shadow-sky-500/5 transition-all">
+                            <div id="admin-weekly-schedule-card" class="w-full bg-slate-900 border border-sky-500/40 rounded-2xl p-4 flex flex-col justify-start gap-3 shadow-lg shadow-sky-500/5 transition-all">
                                 <div class="flex items-center justify-between gap-2 shrink-0">
                                     <div class="flex items-center gap-2 min-w-0">
                                         <span class="w-7 h-7 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs shrink-0">
@@ -568,8 +568,8 @@
                             </div>
                         </div>
 
-                        <!-- Painel Financeiro & Gráficos em Tempo Real (Encolhido no Mobile por padrão) -->
-                        <div id="pdv-live-financial-board" class="admin-mobile-collapsible hidden sm:block space-y-4 pt-1">
+                        <!-- Painel Financeiro & Gráficos em Tempo Real (Transferido para Frente de Caixa) -->
+                        <div id="pdv-live-financial-board" class="space-y-4 pt-1">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
                                 <div class="flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
@@ -933,7 +933,6 @@
             stockCategoryFilter: 'Todos',
             onlyCriticalFilter: false,
             peakDemandMode: false,
-            mobileAdminDetailsExpanded: false,
             adminAuditOperatorId: null,
             adminMonitorFilter: 'all',
             adminSelectedDate: getTodayStr(),
@@ -3549,10 +3548,9 @@
             const refReqIcon = document.getElementById('admin-kpi-refund-req-icon');
 
             if (refReqCard && refReqTotal && refReqSub && refReqIconWrap && refReqIcon) {
-                const mobileVisibleClass = appState.mobileAdminDetailsExpanded ? 'flex' : 'hidden sm:flex';
                 if (pendingRefunds.length > 0) {
                     const pendingSum = pendingRefunds.reduce((a, r) => a + Number(r.amount || 0), 0);
-                    refReqCard.className = `admin-mobile-collapsible ${mobileVisibleClass} cursor-pointer bg-orange-950/35 border-2 border-orange-500 orange-alert-card rounded-2xl p-3.5 sm:p-4 items-center justify-between gap-3 transition-all`;
+                    refReqCard.className = 'cursor-pointer bg-orange-950/35 border-2 border-orange-500 orange-alert-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all';
                     if (refReqLabel) refReqLabel.className = 'text-[10px] font-black uppercase tracking-wider text-orange-300 block';
                     refReqTotal.className = 'text-lg sm:text-xl font-black text-orange-400 block truncate mt-0.5';
                     refReqTotal.textContent = `${pendingRefunds.length} solicitação(ões)`;
@@ -3561,7 +3559,7 @@
                     refReqIconWrap.className = 'w-10 h-10 rounded-xl bg-orange-500/25 text-orange-300 flex items-center justify-center text-base shrink-0 animate-pulse';
                     refReqIcon.className = 'fa-solid fa-bell';
                 } else {
-                    refReqCard.className = `admin-mobile-collapsible ${mobileVisibleClass} cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 items-center justify-between gap-3 transition-all`;
+                    refReqCard.className = 'cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all';
                     if (refReqLabel) refReqLabel.className = 'text-[10px] font-bold uppercase tracking-wider text-slate-400 block';
                     refReqTotal.className = 'text-lg sm:text-xl font-black text-slate-200 block truncate mt-0.5';
                     refReqTotal.textContent = '0 pendente(s)';
@@ -3582,11 +3580,10 @@
             const ticketIcon = document.getElementById('admin-kpi-ticket-icon');
 
             if (ticketCard && ticketBadge && ticketValEl && ticketIconWrap && ticketIcon) {
-                const mobileTicketClass = appState.mobileAdminDetailsExpanded ? 'flex' : 'hidden sm:flex';
                 ticketCard.classList.remove('red-alert-card');
                 if (completedSelectedDay.length < 5) {
                     const faltam = 5 - completedSelectedDay.length;
-                    ticketCard.className = `admin-mobile-collapsible ${mobileTicketClass} bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 items-center justify-between gap-3 transition-all`;
+                    ticketCard.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all';
                     ticketBadge.className = 'px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-400 text-[9px] font-black uppercase';
                     ticketBadge.textContent = `MÍN. 5 VENDAS (${completedSelectedDay.length}/5)`;
                     ticketValEl.className = 'text-lg sm:text-xl font-black text-slate-300 block truncate mt-0.5';
@@ -3594,21 +3591,21 @@
                     ticketIcon.className = 'fa-solid fa-hourglass-half';
                     setTxt('admin-kpi-month-sub', `Falta(m) ${faltam} venda(s) p/ análise`);
                 } else if (avgDayTicket >= highMin) {
-                    ticketCard.className = `admin-mobile-collapsible ${mobileTicketClass} bg-emerald-950/25 border border-emerald-500/60 rounded-2xl p-3.5 sm:p-4 items-center justify-between gap-3 transition-all`;
+                    ticketCard.className = 'bg-emerald-950/25 border border-emerald-500/60 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all';
                     ticketBadge.className = 'px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[9px] font-black uppercase';
                     ticketBadge.textContent = 'ALTO';
                     ticketValEl.className = 'text-lg sm:text-xl font-black text-emerald-400 block truncate mt-0.5';
                     ticketIconWrap.className = 'w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-base shrink-0';
                     ticketIcon.className = 'fa-solid fa-arrow-trend-up';
                 } else if (avgDayTicket >= modestMin) {
-                    ticketCard.className = `admin-mobile-collapsible ${mobileTicketClass} bg-amber-950/20 border border-amber-500/60 rounded-2xl p-3.5 sm:p-4 items-center justify-between gap-3 transition-all`;
+                    ticketCard.className = 'bg-amber-950/20 border border-amber-500/60 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all';
                     ticketBadge.className = 'px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[9px] font-black uppercase';
                     ticketBadge.textContent = 'MODESTO';
                     ticketValEl.className = 'text-lg sm:text-xl font-black text-amber-400 block truncate mt-0.5';
                     ticketIconWrap.className = 'w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-base shrink-0';
                     ticketIcon.className = 'fa-solid fa-chart-line';
                 } else {
-                    ticketCard.className = `admin-mobile-collapsible ${mobileTicketClass} bg-red-950/30 border-2 border-red-500 red-alert-card rounded-2xl p-3.5 sm:p-4 items-center justify-between gap-3 transition-all`;
+                    ticketCard.className = 'bg-red-950/30 border-2 border-red-500 red-alert-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all';
                     ticketBadge.className = 'px-1.5 py-0.5 rounded-md bg-red-500/25 text-red-300 text-[9px] font-black uppercase';
                     ticketBadge.textContent = 'BAIXO';
                     ticketValEl.className = 'text-lg sm:text-xl font-black text-red-400 block truncate mt-0.5';
@@ -4121,60 +4118,128 @@
                     `).join('');
                 }
             }
-            applyMobileAdminDetailsState();
-            renderReports();
-        }
 
-        function toggleMobileAdminDetails() {
-            appState.mobileAdminDetailsExpanded = !appState.mobileAdminDetailsExpanded;
-            saveState();
-            applyMobileAdminDetailsState();
-        }
-
-        function applyMobileAdminDetailsState() {
-            const expanded = Boolean(appState.mobileAdminDetailsExpanded);
-            const labelEl = document.getElementById('mobile-admin-details-label');
-            const iconEl = document.getElementById('mobile-admin-details-icon');
-            const chevEl = document.getElementById('mobile-admin-details-chevron');
-
-            if (labelEl) {
-                labelEl.textContent = expanded
-                    ? 'Ocultar informações secundárias'
-                    : 'Mostrar mais informações (Estornos, Ticket, Gráficos)';
-            }
-            if (iconEl) {
-                iconEl.className = expanded ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
-            }
-            if (chevEl) {
-                chevEl.style.transform = expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+            // Renderizar Mais Vendidos, Baixa Procura e Maior Ticket Mês a Mês
+            const topItemsEl = document.getElementById('rep-top-items-list');
+            if (topItemsEl) {
+                topItemsEl.innerHTML = snap.topSoldItems.length
+                    ? snap.topSoldItems.map((it, idx) => `<div class="flex justify-between text-slate-300"><span class="truncate">${idx + 1}. ${it.name}</span><strong class="text-emerald-400 shrink-0 ml-1">${it.soldQty} un.</strong></div>`).join('')
+                    : `<span class="text-slate-500">Sem vendas no filtro.</span>`;
             }
 
-            const refCard = document.getElementById('admin-kpi-refund-req-card');
-            const ticketCard = document.getElementById('admin-kpi-ticket-card');
-            const scheduleCard = document.getElementById('admin-weekly-schedule-card');
-            const promoCard = document.getElementById('admin-low-demand-promo-card');
-            const liveBoard = document.getElementById('pdv-live-financial-board');
+            const lowItemsEl = document.getElementById('rep-low-items-list');
+            if (lowItemsEl) {
+                lowItemsEl.innerHTML = snap.lowDemandItems.length
+                    ? snap.lowDemandItems.map(it => `<div class="flex justify-between text-slate-300"><span class="truncate">${it.name}</span><strong class="text-orange-400 shrink-0 ml-1">${it.soldQty} un.</strong></div>`).join('')
+                    : `<span class="text-slate-500">-</span>`;
+            }
 
-            [refCard, ticketCard, scheduleCard].forEach(el => {
-                if (!el) return;
-                el.classList.toggle('hidden', !expanded);
-                el.classList.toggle('flex', expanded);
-                el.classList.add('sm:flex');
-            });
+            const monthlyTicketEl = document.getElementById('rep-monthly-ticket-items-list');
+            if (monthlyTicketEl) {
+                monthlyTicketEl.innerHTML = snap.monthlyTopTicketItems.length
+                    ? snap.monthlyTopTicketItems.map(m => `<div class="flex justify-between text-slate-200"><span><strong>${m.monthLabel}:</strong> ${m.name}</span><strong class="text-purple-300 shrink-0 ml-2">Ticket: ${formatBRL(m.avgItemTicket)}</strong></div>`).join('')
+                    : `<span class="text-slate-500">Sem histórico mensal.</span>`;
+            }
 
-            if (promoCard) {
-                const hasSuggestions = (appState.lowDemandSuggestions || []).length > 0;
-                if (hasSuggestions) {
-                    promoCard.classList.toggle('hidden', !expanded);
-                    promoCard.classList.toggle('flex', expanded);
-                    promoCard.classList.add('sm:flex');
+            if (typeof Chart !== 'undefined') {
+                const payCanvas = document.getElementById('chart-payments');
+                if (payCanvas) {
+                    if (paymentChartInstance) paymentChartInstance.destroy();
+                    const hasPayData = (snap.cash.total + snap.pix.total + snap.debit.total + snap.credit.total) > 0;
+                    const payValues = hasPayData
+                        ? [snap.cash.total, snap.pix.total, snap.debit.total, snap.credit.total]
+                        : [1, 1, 1, 1];
+                    setTxt('rep-pay-share-badge', hasPayData ? `${snap.filteredSales.length} venda(s) no período` : 'Sem vendas nesta data');
+
+                    paymentChartInstance = new Chart(payCanvas, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Dinheiro', 'Pix', 'Débito', 'Crédito'],
+                            datasets: [{
+                                data: payValues,
+                                backgroundColor: hasPayData
+                                    ? ['#10b981', '#0ea5e9', '#f59e0b', '#a855f7']
+                                    : ['rgba(16,185,129,0.22)', 'rgba(14,165,233,0.22)', 'rgba(245,158,11,0.22)', 'rgba(168,85,247,0.22)'],
+                                borderColor: '#0f172a',
+                                borderWidth: 3,
+                                hoverOffset: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '62%',
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                    labels: { color: '#cbd5e1', padding: 14, usePointStyle: true, pointStyle: 'circle', font: { size: 11, weight: 'bold' } }
+                                },
+                                tooltip: {
+                                    enabled: hasPayData,
+                                    callbacks: {
+                                        label: (ctx) => {
+                                            const val = Number(ctx.raw || 0);
+                                            const pct = snap.grossTotal > 0 ? Math.round((val / snap.grossTotal) * 100) : 0;
+                                            return ` ${ctx.label}: ${formatBRL(val)} (${pct}%)`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
                 }
-            }
 
-            if (liveBoard) {
-                liveBoard.classList.toggle('hidden', !expanded);
-                liveBoard.classList.toggle('block', expanded);
-                liveBoard.classList.add('sm:block');
+                const hourCanvas = document.getElementById('chart-peak-hours');
+                if (hourCanvas) {
+                    const hours = Array.from({ length: 15 }, (_, i) => `${String(i + 7).padStart(2, '0')}:00`);
+                    const hourTotals = hours.map(h => {
+                        const prefix = h.slice(0, 2);
+                        return snap.filteredSales.filter(s => String(s.time || '').startsWith(prefix)).reduce((a, s) => a + s.total, 0);
+                    });
+                    const maxVal = Math.max(...hourTotals);
+                    const maxIdx = hourTotals.indexOf(maxVal);
+                    setTxt('rep-peak-hour-badge', maxVal > 0 ? `Pico: ${hours[maxIdx]} (${formatBRL(maxVal)})` : 'Pico: --:--');
+
+                    if (peakHourChartInstance) peakHourChartInstance.destroy();
+                    peakHourChartInstance = new Chart(hourCanvas, {
+                        type: 'bar',
+                        data: {
+                            labels: hours,
+                            datasets: [{
+                                label: 'Faturamento (R$)',
+                                data: hourTotals,
+                                backgroundColor: hourTotals.map(v => v === maxVal && maxVal > 0 ? '#10b981' : '#f59e0b'),
+                                borderRadius: 6,
+                                maxBarThickness: 24
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: (ctx) => ` Faturamento: ${formatBRL(ctx.raw)}`
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } },
+                                y: {
+                                    beginAtZero: true,
+                                    suggestedMax: maxVal > 0 ? undefined : 50,
+                                    ticks: {
+                                        color: '#94a3b8',
+                                        font: { size: 10 },
+                                        callback: (val) => `R$ ${val}`
+                                    },
+                                    grid: { color: 'rgba(148,163,184,0.12)' }
+                                }
+                            }
+                        }
+                    });
+                }
             }
         }
 
