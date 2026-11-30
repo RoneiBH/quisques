@@ -53,6 +53,22 @@
             appearance: textfield;
         }
 
+        /* Calendário nativo visível e clicável no tema escuro */
+        input[type="date"] {
+            color-scheme: dark;
+            cursor: pointer;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.85) sepia(0.6) saturate(4) hue-rotate(355deg);
+            cursor: pointer;
+            opacity: 0.9;
+            padding: 2px;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
         @keyframes pulse-green {
             0%, 100% {
                 transform: scale(1);
@@ -400,24 +416,45 @@
                     <!-- TORRE DE CONTROLE GERENCIAL (VISÃO DO ADMINISTRADOR)   -->
                     <!-- ====================================================== -->
                     <div id="pdv-admin-monitor-panel" class="hidden space-y-4">
-                        <!-- Barra de Filtros da Torre de Controle -->
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                                <button onclick="setAdminMonitorFilter('all')" data-amf="all" class="admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Todos</button>
-                                <button onclick="setAdminMonitorFilter('operators')" data-amf="operators" class="admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Operadores</button>
-                                <button onclick="setAdminMonitorFilter('ticket')" data-amf="ticket" class="admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Ticket Médio</button>
-                                <button onclick="setAdminMonitorFilter('stock')" data-amf="stock" class="admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Estoque Crítico</button>
+                        <!-- Barra de Filtros da Torre de Controle (Otimizada para Mobile & Desktop) -->
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+                            <!-- Filtros rápidos (ocultos em smartphones, visíveis a partir de tablets/desktop) -->
+                            <div class="hidden sm:flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 xl:pb-0">
+                                <button onclick="setAdminMonitorFilter('all')" data-amf="all" class="admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 bg-amber-500 text-slate-950">Todos</button>
+                                <button onclick="setAdminMonitorFilter('operators')" data-amf="operators" class="admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 bg-slate-800 text-slate-300 hover:text-white">Operadores</button>
+                                <button onclick="setAdminMonitorFilter('ticket')" data-amf="ticket" class="admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 bg-slate-800 text-slate-300 hover:text-white">Ticket Médio</button>
+                                <button onclick="setAdminMonitorFilter('stock')" data-amf="stock" class="admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 bg-slate-800 text-slate-300 hover:text-white">Estoque Crítico</button>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <button onclick="openReportExportModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black flex items-center gap-1.5 transition-all">
-                                    <i class="fa-solid fa-file-invoice-dollar"></i>
-                                    <span>Relatório / PDF</span>
-                                </button>
-                                <button id="admin-peak-toggle-btn" onclick="togglePeakDemandMode()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 text-xs font-bold flex items-center gap-1.5 transition-all">
-                                    <i class="fa-solid fa-fire"></i>
-                                    <span>Alertar Alta Demanda</span>
-                                </button>
-                                <span id="admin-online-count-badge" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold">0 online</span>
+
+                            <!-- Data + Ações Alinhadas -->
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-2 w-full xl:w-auto">
+                                <!-- Seletor de Data Compacto e Centralizado no Mobile -->
+                                <div class="flex items-center justify-between sm:justify-start gap-1.5 bg-slate-950 border border-slate-700 hover:border-amber-500/60 rounded-xl px-2.5 py-1.5 w-full sm:w-auto transition-all">
+                                    <button type="button" onclick="shiftAdminDashboardDate(-1)" title="Dia anterior" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition-all">
+                                        <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                    </button>
+                                    <div onclick="openAdminDatePicker()" title="Clique para escolher a data" class="flex items-center justify-center gap-1.5 cursor-pointer flex-1 sm:flex-initial px-1">
+                                        <i class="fa-regular fa-calendar-days text-amber-400 text-xs shrink-0"></i>
+                                        <input id="admin-dashboard-date" type="date" onchange="setAdminDashboardDate(this.value)" title="Escolher data" class="bg-transparent text-xs font-bold text-white outline-none cursor-pointer w-[112px]">
+                                    </div>
+                                    <button type="button" onclick="shiftAdminDashboardDate(1)" title="Próximo dia" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition-all">
+                                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                    </button>
+                                    <button id="admin-dashboard-today-btn" type="button" onclick="setAdminDashboardDate(getTodayStr())" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-black whitespace-nowrap shrink-0 transition-all">Hoje</button>
+                                </div>
+
+                                <!-- Ações Principais em Grade Alinhada no Mobile -->
+                                <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+                                    <button onclick="openReportExportModal({ dateVal: appState.adminSelectedDate || getTodayStr() })" class="px-3 py-2 sm:py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 whitespace-nowrap transition-all">
+                                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                                        <span>Relatório / PDF</span>
+                                    </button>
+                                    <button id="admin-peak-toggle-btn" onclick="togglePeakDemandMode()" class="px-3 py-2 sm:py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap transition-all">
+                                        <i class="fa-solid fa-fire"></i>
+                                        <span>Alta Demanda</span>
+                                    </button>
+                                    <span id="admin-online-count-badge" class="col-span-2 sm:col-span-1 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold text-center whitespace-nowrap">0 online</span>
+                                </div>
                             </div>
                         </div>
 
@@ -425,9 +462,9 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
                             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
                                 <div class="min-w-0">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Faturamento Hoje</span>
+                                    <span id="admin-kpi-rev-label" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Faturamento do Dia</span>
                                     <strong id="admin-kpi-today-rev" class="text-lg sm:text-xl font-black text-emerald-400 block truncate mt-0.5">R$ 0,00</strong>
-                                    <span id="admin-kpi-today-sub" class="text-[11px] text-slate-400 block truncate">0 venda(s) hoje</span>
+                                    <span id="admin-kpi-today-sub" class="text-[11px] text-slate-400 block truncate">0 venda(s) no dia</span>
                                 </div>
                                 <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-base shrink-0">
                                     <i class="fa-solid fa-sack-dollar"></i>
@@ -448,11 +485,11 @@
                             <div id="admin-kpi-ticket-card" class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all">
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span id="admin-kpi-month-label" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ticket Médio (Mês)</span>
+                                        <span id="admin-kpi-month-label" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ticket Médio (Dia)</span>
                                         <span id="admin-kpi-ticket-badge" class="px-1.5 py-0.2 rounded-md bg-amber-500/20 text-amber-400 text-[9px] font-black uppercase">MODESTO</span>
                                     </div>
                                     <strong id="admin-kpi-month-ticket" class="text-lg sm:text-xl font-black text-amber-400 block truncate mt-0.5">R$ 0,00</strong>
-                                    <span id="admin-kpi-month-sub" class="text-[11px] text-slate-400 block truncate">0 venda(s) no mês</span>
+                                    <span id="admin-kpi-month-sub" class="text-[11px] text-slate-400 block truncate">0 venda(s) no dia</span>
                                 </div>
                                 <div id="admin-kpi-ticket-icon-wrap" class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-base shrink-0">
                                     <i id="admin-kpi-ticket-icon" class="fa-solid fa-chart-line"></i>
@@ -536,7 +573,7 @@
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
                                 <div class="flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
-                                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Resumo Financeiro & Fluxo de Horários (Hoje)</h3>
+                                    <h3 id="pdv-live-board-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Resumo Financeiro & Fluxo de Horários (Hoje)</h3>
                                 </div>
                                 <span id="pdv-live-board-date-badge" class="text-[11px] font-bold text-slate-400">Atualizado em tempo real</span>
                             </div>
@@ -898,6 +935,8 @@
             peakDemandMode: false,
             adminAuditOperatorId: null,
             adminMonitorFilter: 'all',
+            adminSelectedDate: getTodayStr(),
+            lastTrackedDay: getTodayStr(),
             lastWeeklyDemandCheckAt: null,
             lowDemandSuggestions: [],
             promoHistoryLog: [],
@@ -932,7 +971,9 @@
                     pin: '1111',
                     active: true,
                     shiftOpen: true,
-                    shiftOpenedAt: '28/11/2026 07:05',
+                    shiftOpenedDate: getTodayStr(),
+                    shiftOpenedHour: 7,
+                    shiftOpenedAt: `${getTodayStr().split('-').reverse().join('/')} 07:05`,
                     initialFloat: 100,
                     restrictSchedule: true,
                     startTime: '07:00',
@@ -1398,6 +1439,8 @@
                     const now = new Date();
                     op.shiftOpen = true;
                     op.initialFloat = res.value;
+                    op.shiftOpenedDate = getTodayStr();
+                    op.shiftOpenedHour = now.getHours();
                     op.shiftOpenedAt = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
                     saveState();
                     applyRoleUI();
@@ -1567,6 +1610,8 @@
                             const counted = parseFloat(String(inp.value || '').replace(',', '.')) || 0;
                             op.shiftOpen = false;
                             op.shiftOpenedAt = null;
+                            op.shiftOpenedDate = null;
+                            op.shiftOpenedHour = null;
                             saveState();
                             applyRoleUI();
                             renderAdminMonitorPanel();
@@ -3175,6 +3220,122 @@
             renderAdminMonitorPanel();
         }
 
+        function openAdminDatePicker() {
+            const dateInput = document.getElementById('admin-dashboard-date');
+            if (!dateInput) return;
+            try {
+                if (typeof dateInput.showPicker === 'function') {
+                    dateInput.showPicker();
+                } else {
+                    dateInput.focus();
+                    dateInput.click();
+                }
+            } catch (e) {
+                dateInput.focus();
+            }
+        }
+
+        function shiftAdminDashboardDate(daysDelta) {
+            const baseStr = appState.adminSelectedDate || getTodayStr();
+            const d = new Date(`${baseStr}T12:00:00`);
+            d.setDate(d.getDate() + Number(daysDelta || 0));
+            const nextStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            setAdminDashboardDate(nextStr);
+        }
+
+        function setAdminDashboardDate(dateStr) {
+            const targetDate = dateStr || getTodayStr();
+            appState.adminSelectedDate = targetDate;
+            saveState();
+            const dateInput = document.getElementById('admin-dashboard-date');
+            if (dateInput && dateInput.value !== targetDate) dateInput.value = targetDate;
+            renderAdminMonitorPanel();
+        }
+
+        /**
+         * Regra de Virada de Dia do Caixa:
+         * Um caixa aberto em dia anterior NÃO pode virar para o dia seguinte automaticamente,
+         * EXCETO se tiver sido aberto a partir das 18:00 (turno noturno, válido por 1 virada de dia).
+         */
+        function enforceShiftOvernightRule() {
+            const today = getTodayStr();
+            const yesterdayDate = new Date();
+            yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+            const yesterdayStr = `${yesterdayDate.getFullYear()}-${String(yesterdayDate.getMonth() + 1).padStart(2, '0')}-${String(yesterdayDate.getDate()).padStart(2, '0')}`;
+
+            let anyClosed = false;
+            const autoClosedNames = [];
+
+            (appState.users || []).forEach(u => {
+                if (u.role !== 'operator' || !u.shiftOpen) return;
+
+                let openedDate = u.shiftOpenedDate || null;
+                let openedHour = typeof u.shiftOpenedHour === 'number' ? u.shiftOpenedHour : null;
+
+                // Interpreta "DD/MM/YYYY HH:MM" caso os campos estruturados ainda não existam
+                if ((!openedDate || openedHour === null) && u.shiftOpenedAt) {
+                    const match = String(u.shiftOpenedAt).match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
+                    if (match) {
+                        openedDate = `${match[3]}-${match[2]}-${match[1]}`;
+                        openedHour = parseInt(match[4], 10);
+                        u.shiftOpenedDate = openedDate;
+                        u.shiftOpenedHour = openedHour;
+                    }
+                }
+
+                if (!openedDate || openedDate >= today) return;
+
+                // Só permite atravessar a virada do dia se foi aberto no dia anterior às 18:00 ou depois
+                const allowedOvernight = (openedDate === yesterdayStr) && (openedHour !== null && openedHour >= 18);
+
+                if (!allowedOvernight) {
+                    u.shiftOpen = false;
+                    u.shiftOpenedAt = null;
+                    u.shiftOpenedDate = null;
+                    u.shiftOpenedHour = null;
+                    anyClosed = true;
+                    autoClosedNames.push(u.name);
+                }
+            });
+
+            if (anyClosed) {
+                saveState();
+                const curUser = getCurrentUser();
+                if (curUser) applyRoleUI();
+                if (autoClosedNames.length && typeof Swal !== 'undefined' && curUser) {
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'info',
+                        title: `Caixa de ${autoClosedNames.join(', ')} encerrado na virada do dia (aberto antes das 18h).`,
+                        background: '#0b1120',
+                        color: '#f8fafc',
+                        timer: 3800,
+                        showConfirmButton: false
+                    });
+                }
+            }
+        }
+
+        function checkDailyRollover() {
+            enforceShiftOvernightRule();
+            const today = getTodayStr();
+            if (appState.lastTrackedDay && appState.lastTrackedDay !== today) {
+                if (!appState.adminSelectedDate || appState.adminSelectedDate === appState.lastTrackedDay) {
+                    appState.adminSelectedDate = today;
+                }
+                appState.lastTrackedDay = today;
+                saveState();
+                const dateInput = document.getElementById('admin-dashboard-date');
+                if (dateInput) dateInput.value = appState.adminSelectedDate;
+                if (getCurrentUser()?.role === 'admin') {
+                    renderAdminMonitorPanel();
+                } else {
+                    renderRealtimeSalesHistory();
+                }
+            }
+        }
+
         function goToCriticalStockItems() {
             appState.stockCategoryFilter = 'Críticos';
             switchTab('produtos');
@@ -3301,16 +3462,28 @@
         function renderAdminMonitorPanel() {
             runWeeklyLowDemandCheck(false);
             const today = getTodayStr();
-            const completedToday = appState.sales.filter(s => s.date === today && s.status !== 'refunded');
-            const totalTodayRev = completedToday.reduce((a, s) => a + s.total, 0);
+            const selectedDate = appState.adminSelectedDate || today;
+            const isTodaySelected = selectedDate === today;
+            const selectedDateBR = selectedDate.split('-').reverse().join('/');
+
+            const dateInput = document.getElementById('admin-dashboard-date');
+            if (dateInput && dateInput.value !== selectedDate) dateInput.value = selectedDate;
+
+            const todayBtn = document.getElementById('admin-dashboard-today-btn');
+            if (todayBtn) {
+                todayBtn.className = isTodaySelected
+                    ? 'px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-black transition-all'
+                    : 'px-2 py-0.5 rounded-lg bg-amber-500 text-slate-950 text-[10px] font-black transition-all';
+                todayBtn.textContent = isTodaySelected ? 'Hoje' : 'Voltar p/ Hoje';
+            }
+
+            // Filtra estritamente as vendas do dia selecionado (sem acumular dias anteriores)
+            const completedSelectedDay = appState.sales.filter(s => s.date === selectedDate && s.status !== 'refunded');
+            const totalDayRev = completedSelectedDay.reduce((a, s) => a + s.total, 0);
+            const avgDayTicket = completedSelectedDay.length ? totalDayRev / completedSelectedDay.length : 0;
 
             const activeOps = appState.users.filter(u => u.role === 'operator' && u.active && u.shiftOpen);
             const allOps = appState.users.filter(u => u.role === 'operator' && u.active);
-
-            const monthPrefix = today.slice(0, 7);
-            const monthSales = appState.sales.filter(s => String(s.date || '').startsWith(monthPrefix) && s.status !== 'refunded');
-            const monthRev = monthSales.reduce((a, s) => a + s.total, 0);
-            const avgTicket = monthSales.length ? monthRev / monthSales.length : 0;
 
             const critProducts = appState.products.filter(p => !p.isCombo && p.stock <= p.minStock);
             const zeroStockProducts = critProducts.filter(p => Number(p.stock || 0) <= 0);
@@ -3319,11 +3492,15 @@
 
             const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             setTxt('admin-online-count-badge', `${activeOps.length} online`);
-            setTxt('admin-kpi-today-rev', formatBRL(totalTodayRev));
-            setTxt('admin-kpi-today-sub', `${completedToday.length} venda(s) hoje`);
-            setTxt('admin-kpi-month-ticket', formatBRL(avgTicket));
-            setTxt('admin-kpi-month-sub', `${monthSales.length} venda(s) no mês`);
+            setTxt('admin-kpi-rev-label', isTodaySelected ? 'Faturamento Hoje' : `Faturamento (${selectedDateBR})`);
+            setTxt('admin-kpi-today-rev', formatBRL(totalDayRev));
+            setTxt('admin-kpi-today-sub', isTodaySelected ? `${completedSelectedDay.length} venda(s) hoje` : `${completedSelectedDay.length} venda(s) em ${selectedDateBR}`);
+            setTxt('admin-kpi-month-label', isTodaySelected ? 'Ticket Médio (Hoje)' : `Ticket Médio (${selectedDateBR})`);
+            setTxt('admin-kpi-month-ticket', formatBRL(avgDayTicket));
+            setTxt('admin-kpi-month-sub', isTodaySelected ? `${completedSelectedDay.length} venda(s) hoje` : `${completedSelectedDay.length} venda(s) na data`);
             setTxt('admin-kpi-alerts-total', `${critProducts.length} alerta(s)`);
+            setTxt('pdv-live-board-title', isTodaySelected ? 'Resumo Financeiro & Fluxo de Horários (Hoje)' : `Resumo Financeiro & Fluxo de Horários (${selectedDateBR})`);
+            setTxt('pdv-live-board-date-badge', isTodaySelected ? `Hoje • ${selectedDateBR}` : `Consulta Histórica • ${selectedDateBR}`);
 
             const alertsCard = document.getElementById('admin-kpi-alerts-card');
             const alertsLight = document.getElementById('admin-kpi-alerts-light');
@@ -3393,7 +3570,7 @@
                 }
             }
 
-            // Alerta dinâmico do Ticket Médio (Verde = Alto, Amarelo = Modesto, Vermelho = Baixo)
+            // Alerta dinâmico do Ticket Médio (ativado apenas a partir da 5ª venda no dia)
             const modestMin = Number(appState.rules?.ticketModestMin ?? 15);
             const highMin = Number(appState.rules?.ticketHighMin ?? 25);
             const ticketCard = document.getElementById('admin-kpi-ticket-card');
@@ -3404,14 +3581,23 @@
 
             if (ticketCard && ticketBadge && ticketValEl && ticketIconWrap && ticketIcon) {
                 ticketCard.classList.remove('red-alert-card');
-                if (avgTicket >= highMin) {
+                if (completedSelectedDay.length < 5) {
+                    const faltam = 5 - completedSelectedDay.length;
+                    ticketCard.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all';
+                    ticketBadge.className = 'px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-400 text-[9px] font-black uppercase';
+                    ticketBadge.textContent = `MÍN. 5 VENDAS (${completedSelectedDay.length}/5)`;
+                    ticketValEl.className = 'text-lg sm:text-xl font-black text-slate-300 block truncate mt-0.5';
+                    ticketIconWrap.className = 'w-10 h-10 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center text-base shrink-0';
+                    ticketIcon.className = 'fa-solid fa-hourglass-half';
+                    setTxt('admin-kpi-month-sub', `Falta(m) ${faltam} venda(s) p/ análise`);
+                } else if (avgDayTicket >= highMin) {
                     ticketCard.className = 'bg-emerald-950/25 border border-emerald-500/60 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all';
                     ticketBadge.className = 'px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[9px] font-black uppercase';
                     ticketBadge.textContent = 'ALTO';
                     ticketValEl.className = 'text-lg sm:text-xl font-black text-emerald-400 block truncate mt-0.5';
                     ticketIconWrap.className = 'w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-base shrink-0';
                     ticketIcon.className = 'fa-solid fa-arrow-trend-up';
-                } else if (avgTicket >= modestMin) {
+                } else if (avgDayTicket >= modestMin) {
                     ticketCard.className = 'bg-amber-950/20 border border-amber-500/60 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all';
                     ticketBadge.className = 'px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[9px] font-black uppercase';
                     ticketBadge.textContent = 'MODESTO';
@@ -3457,13 +3643,43 @@
 
             if (opsGrid) {
                 opsGrid.className = 'grid grid-cols-1 gap-3 items-start flex-1 max-h-[260px] overflow-y-auto pr-1';
-                if (!activeOps.length) {
+                if (!isTodaySelected) {
+                    const opsWithSalesOnDate = allOps.filter(op => completedSelectedDay.some(s => s.operatorId === op.id));
+                    if (!opsWithSalesOnDate.length) {
+                        opsGrid.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center text-xs text-slate-500">Nenhum movimento de operador registrado em ${selectedDateBR}.</div>`;
+                    } else {
+                        opsGrid.innerHTML = opsWithSalesOnDate.map(op => {
+                            const opSales = completedSelectedDay.filter(s => s.operatorId === op.id);
+                            const opRev = opSales.reduce((a, s) => a + s.total, 0);
+                            const participation = totalDayRev > 0 ? Math.round((opRev / totalDayRev) * 100) : 0;
+                            return `
+                                <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <span class="w-8 h-8 rounded-xl bg-slate-800 text-amber-400 font-black text-xs flex items-center justify-center shrink-0">${getInitials(op.name)}</span>
+                                            <div class="min-w-0 leading-tight">
+                                                <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 block">Registro Histórico (${selectedDateBR})</span>
+                                                <strong class="text-xs sm:text-sm font-black text-white block truncate">${op.name}</strong>
+                                            </div>
+                                        </div>
+                                        <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] font-black shrink-0">ENCERRADO</span>
+                                    </div>
+                                    <div class="flex items-baseline justify-between pt-1">
+                                        <strong class="text-base font-black text-emerald-400">${formatBRL(opRev)}</strong>
+                                        <span class="text-[11px] text-slate-400">${opSales.length} venda(s) (${participation}%)</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                    }
+                } else if (!activeOps.length) {
                     opsGrid.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center text-xs text-slate-500">Nenhum caixa aberto no momento (${allOps.length} cadastrado(s)).</div>`;
                 } else {
                     opsGrid.innerHTML = activeOps.map(op => {
-                        const opSales = completedToday.filter(s => s.operatorId === op.id);
+                        const opSales = completedSelectedDay.filter(s => s.operatorId === op.id);
                         const opRev = opSales.reduce((a, s) => a + s.total, 0);
-                        const participation = totalTodayRev > 0 ? Math.round((opRev / totalTodayRev) * 100) : 0;
+                        const participation = totalDayRev > 0 ? Math.round((opRev / totalDayRev) * 100) : 0;
+                        const isOvernightShift = op.shiftOpenedDate && op.shiftOpenedDate < today && (op.shiftOpenedHour || 0) >= 18;
                         return `
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-emerald-500/40 space-y-2.5">
                                 <div class="flex items-center justify-between gap-2">
@@ -3479,9 +3695,9 @@
                                     </span>
                                 </div>
 
-                                <div class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-emerald-400 font-semibold flex items-center gap-1.5">
-                                    <i class="fa-solid fa-circle-check text-xs"></i>
-                                    <span>Aberto (${op.shiftOpenedAt || 'Hoje'})</span>
+                                <div class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-emerald-400 font-semibold flex items-center justify-between gap-1.5">
+                                    <span class="truncate"><i class="fa-solid fa-circle-check text-xs mr-1"></i>Aberto (${op.shiftOpenedAt || 'Hoje'})</span>
+                                    ${isOvernightShift ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[9px] font-black shrink-0">TURNO NOTURNO &gt;18h</span>' : ''}
                                 </div>
 
                                 <div class="space-y-1">
@@ -3814,9 +4030,9 @@
                 topItemText: topSoldItems[0] ? `${topSoldItems[0].name} (${topSoldItems[0].soldQty}x)` : '-'
             };
         }
-
-        function renderReports() {
-            const snap = computeFilteredReportData();
+        function renderReports(overrideDate = null) {
+            const activeDate = overrideDate || appState.adminSelectedDate || document.getElementById('report-filter-date')?.value || getTodayStr();
+            const snap = computeFilteredReportData({ dateVal: activeDate });
             window._lastReportSnapshot = snap;
 
             const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
@@ -5054,6 +5270,7 @@
         }
 
         function updateClockBRT() {
+            checkDailyRollover();
             const now = new Date();
             const txt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
             const el = document.getElementById('login-clock-brt');
@@ -5061,6 +5278,15 @@
         }
 
         function initPDVSystem() {
+            enforceShiftOvernightRule();
+            const today = getTodayStr();
+            if (!appState.lastTrackedDay || appState.lastTrackedDay !== today) {
+                appState.lastTrackedDay = today;
+                appState.adminSelectedDate = today;
+                saveState();
+            } else if (!appState.adminSelectedDate) {
+                appState.adminSelectedDate = today;
+            }
             try {
                 cleanupExpiredPromotions();
                 runWeeklyLowDemandCheck(false);
