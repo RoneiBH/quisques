@@ -624,8 +624,11 @@
                                     <strong id="rep-sangria-total" class="text-base sm:text-lg font-black text-orange-400 block mt-0.5">R$ 0,00</strong>
                                     <span id="rep-sangria-count" class="text-[11px] text-slate-500">0 retirada(s)</span>
                                 </div>
-                                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 text-center flex flex-col items-center justify-center col-span-2 lg:col-span-1">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Estornos (<span id="rep-items-sold">0</span> itens)</span>
+                                <div id="rep-refund-card" onclick="goToRefundOperatorPDV()" title="Clique para acompanhar o PDV que realizou o estorno" class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 text-center flex flex-col items-center justify-center col-span-2 lg:col-span-1 transition-all">
+                                    <div class="flex items-center justify-center gap-1.5">
+                                        <span id="rep-refund-light" class="hidden w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444] animate-ping shrink-0"></span>
+                                        <span id="rep-refund-label" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Estornos (<span id="rep-items-sold">0</span> itens)</span>
+                                    </div>
                                     <strong id="rep-refund-total" class="text-base sm:text-lg font-black text-red-400 block mt-0.5">R$ 0,00</strong>
                                     <span id="rep-refund-count" class="text-[11px] text-slate-500">0 estorno(s)</span>
                                 </div>
@@ -4049,6 +4052,29 @@
             setTxt('rep-refund-total', formatBRL(snap.refundTotal)); setTxt('rep-refund-count', `${snap.refundedSales.length} estorno(s)`);
             setTxt('rep-top-item', `Mais vendido: ${snap.topItemText}`);
 
+            // Alerta piscante com luz vermelha no card Estornos após registrar o 1º estorno
+            const repRefundCard = document.getElementById('rep-refund-card');
+            const repRefundLight = document.getElementById('rep-refund-light');
+            const repRefundLabel = document.getElementById('rep-refund-label');
+            const repRefundCount = document.getElementById('rep-refund-count');
+            if (repRefundCard) {
+                if (snap.refundedSales.length > 0) {
+                    const lastRefOp = snap.refundedSales[snap.refundedSales.length - 1]?.operatorName || 'PDV';
+                    repRefundCard.className = 'cursor-pointer hover:scale-[1.02] bg-red-950/35 border-2 border-red-500 red-alert-card rounded-2xl p-3.5 text-center flex flex-col items-center justify-center col-span-2 lg:col-span-1 transition-all';
+                    if (repRefundLight) repRefundLight.classList.remove('hidden');
+                    if (repRefundLabel) repRefundLabel.className = 'text-[10px] font-black uppercase tracking-wider text-red-300 block';
+                    if (repRefundCount) {
+                        repRefundCount.className = 'text-[11px] text-red-200 font-bold';
+                        repRefundCount.textContent = `${snap.refundedSales.length} estorno(s) • Ver ${lastRefOp} →`;
+                    }
+                } else {
+                    repRefundCard.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-3.5 text-center flex flex-col items-center justify-center col-span-2 lg:col-span-1 transition-all';
+                    if (repRefundLight) repRefundLight.classList.add('hidden');
+                    if (repRefundLabel) repRefundLabel.className = 'text-[10px] font-bold uppercase tracking-wider text-slate-400 block';
+                    if (repRefundCount) repRefundCount.className = 'text-[11px] text-slate-500';
+                }
+            }
+
             // Renderizar Detalhes de Estornos
             setTxt('rep-refunds-detail-badge', `${snap.refundedSales.length} estorno(s)`);
             const refListEl = document.getElementById('rep-refunds-detail-list');
@@ -4376,82 +4402,160 @@
                         <div class="p-2 rounded-xl bg-slate-950 border border-slate-800"><span class="text-slate-400 block">Crédito (${snap.credit.count})</span><strong class="text-purple-400">${formatBRL(snap.credit.total)}</strong></div>
                     </div>
 
-                    <div class="divide-y divide-slate-800/80 bg-slate-950 border border-slate-800 rounded-xl px-3">
-                        ${snap.operatorStats.map(op => `
-                            <div class="py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                                <strong class="text-white">${op.operatorName}</strong>
-                                <span class="text-slate-300">Dia: <strong class="text-emerald-400">${formatBRL(op.dayTotal)}</strong> • Mês: <strong class="text-sky-400">${formatBRL(op.monthTotal)}</strong> • Sangrias: <strong class="text-orange-400">${formatBRL(op.sangriaTotal)}</strong></span>
-                            </div>
-                        `).join('')}
+                    <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800"><span class="text-slate-400 block">Gaveta Esperada</span><strong class="text-emerald-400">${formatBRL(snap.drawerExpected)}</strong></div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800"><span class="text-slate-400 block">Sangrias (${snap.sangriasFiltered.length})</span><strong class="text-orange-400">${formatBRL(snap.sangriaTotal)}</strong></div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800"><span class="text-slate-400 block">Estornos (${snap.refundedSales.length})</span><strong class="text-red-400">${formatBRL(snap.refundTotal)}</strong></div>
                     </div>
                 `;
             }
 
+            const dateBR = defaultDate ? defaultDate.split('-').reverse().join('/') : 'Todas as datas';
+            const payOptions = [
+                { val: 'all', label: 'Relatório Completo' },
+                { val: 'Dinheiro', label: 'Somente Dinheiro' },
+                { val: 'Pix', label: 'Somente Pix' },
+                { val: 'Débito', label: 'Somente Débito' },
+                { val: 'Crédito', label: 'Somente Crédito' },
+                { val: 'refunds', label: 'Vendas Estornadas' },
+                { val: 'ticket_monthly', label: 'Ticket Médio Mensal' },
+                { val: 'ticket_annual', label: 'Ticket Médio Anual' },
+                { val: 'low_demand', label: 'Itens Baixa Demanda' },
+                { val: 'most_promoted', label: 'Mais em Promoção' },
+                { val: 'peak_levels', label: 'Picos de Movimento' }
+            ];
+
             Swal.fire({
                 background: '#0b1120',
                 color: '#f8fafc',
-                width: 540,
+                width: 480,
                 padding: '1.35rem',
                 customClass: { popup: 'rounded-3xl border border-slate-800 shadow-2xl' },
                 html: `
                     <div class="text-left space-y-3.5 text-xs">
                         <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
                             <div class="flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-sm shrink-0">
+                                <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-base">
                                     <i class="fa-solid fa-file-invoice-dollar"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-base font-black text-white">Puxar Relatório Gerencial</h3>
-                                    <span class="text-[11px] text-slate-400">Selecione a data e o filtro desejado</span>
+                                    <h3 class="text-base font-black text-white">${getReportFilterTitle(defaultPay)}</h3>
+                                    <span class="text-[11px] text-slate-400">Ref.: ${dateBR} • ${snap.operatorName}</span>
                                 </div>
                             </div>
-                            <button type="button" onclick="Swal.close()" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center shrink-0">
+                            <button type="button" onclick="Swal.close()" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center">
                                 <i class="fa-solid fa-xmark text-xs"></i>
                             </button>
                         </div>
 
-                        <!-- Barra Limpa de Filtros (Data + Tipo/Filtro) -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-950 border border-slate-800 rounded-2xl p-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
-                                <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Data</label>
-                                <input id="modal-rep-date" type="date" value="${defaultDate}" onchange="applyModalReportFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                                <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Data de Referência</label>
+                                <input id="modal-rep-date" type="date" value="${defaultDate}" onchange="applyModalReportFilters()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Tipo / Filtro do Relatório</label>
-                                <select id="modal-rep-pay" onchange="applyModalReportFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
-                                    <option value="all" ${defaultPay === 'all' ? 'selected' : ''}>Todos (Dinheiro, Pix, Cartões)</option>
-                                    <option value="Dinheiro" ${defaultPay === 'Dinheiro' ? 'selected' : ''}>Dinheiro</option>
-                                    <option value="Pix" ${defaultPay === 'Pix' ? 'selected' : ''}>Pix</option>
-                                    <option value="Débito" ${defaultPay === 'Débito' ? 'selected' : ''}>Cartão de Débito</option>
-                                    <option value="Crédito" ${defaultPay === 'Crédito' ? 'selected' : ''}>Cartão de Crédito</option>
-                                    <option value="refunds" ${defaultPay === 'refunds' ? 'selected' : ''}>Vendas Estornadas</option>
-                                    <option value="ticket_monthly" ${defaultPay === 'ticket_monthly' ? 'selected' : ''}>Ticket Médio Mensal</option>
-                                    <option value="ticket_annual" ${defaultPay === 'ticket_annual' ? 'selected' : ''}>Ticket Médio Anual</option>
-                                    <option value="low_demand" ${defaultPay === 'low_demand' ? 'selected' : ''}>Itens com Baixa Demanda</option>
-                                    <option value="most_promoted" ${defaultPay === 'most_promoted' ? 'selected' : ''}>Itens que Mais Entraram na Promoção</option>
-                                    <option value="peak_levels" ${defaultPay === 'peak_levels' ? 'selected' : ''}>Nível de Pico de Movimento (Alto e Baixo)</option>
+                                <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Tipo de Relatório</label>
+                                <select id="modal-rep-pay" onchange="applyModalReportFilters()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                                    ${payOptions.map(o => `<option value="${o.val}" ${o.val === defaultPay ? 'selected' : ''}>${o.label}</option>`).join('')}
                                 </select>
                             </div>
                         </div>
 
-                        <!-- Conteúdo Direto do Relatório -->
-                        <div class="max-h-[42vh] overflow-y-auto space-y-2.5 pr-1">
+                        <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
                             ${reportContentHtml}
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-                            <button type="button" onclick="openThermal80mmReceiptPreview()" class="py-2.5 px-2.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-black text-xs flex items-center justify-center gap-1.5 transition-all">
+                        <div class="grid grid-cols-3 gap-2 pt-1">
+                            <button type="button" onclick="openThermal80mmReceiptPreview()" class="py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-black text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-receipt"></i>
                                 <span>Cupom 80mm</span>
                             </button>
-                            <button type="button" onclick="exportReportCSV()" class="py-2.5 px-2.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-black text-xs flex items-center justify-center gap-1.5 transition-all">
-                                <i class="fa-solid fa-file-csv"></i>
-                                <span>Exportar CSV</span>
+                            <button type="button" onclick="exportReportCSV()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-file-csv text-emerald-400"></i>
+                                <span>CSV</span>
                             </button>
-                            <button type="button" onclick="printFilteredReportA4()" class="py-2.5 px-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 transition-all">
+                            <button type="button" onclick="printFilteredReportA4()" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-print"></i>
-                                <span>Imprimir A4 / PDF</span>
+                                <span>PDF / A4</span>
                             </button>
+                        </div>
+                    </div>
+                `,
+                showConfirmButton: false
+            });
+        }
+
+        function goToRefundOperatorPDV() {
+            const snap = window._lastReportSnapshot || computeFilteredReportData();
+            const refunded = snap?.refundedSales || [];
+            if (!refunded.length) {
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'info',
+                    title: 'Nenhum estorno registrado nesta data.',
+                    background: '#0b1120',
+                    color: '#f8fafc',
+                    timer: 1800,
+                    showConfirmButton: false
+                });
+                return;
+            }
+
+            // Agrupa os estornos por operador/PDV que realizou a venda estornada
+            const opsMap = {};
+            refunded.forEach(s => {
+                const opId = s.operatorId || 'u-joao';
+                if (!opsMap[opId]) {
+                    opsMap[opId] = {
+                        operatorId: opId,
+                        operatorName: s.operatorName || 'Operador',
+                        count: 0,
+                        total: 0
+                    };
+                }
+                opsMap[opId].count += 1;
+                opsMap[opId].total += Number(s.total || 0);
+            });
+
+            const uniqueOps = Object.values(opsMap);
+            if (uniqueOps.length === 1) {
+                enterAdminAuditMode(uniqueOps[0].operatorId);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            // Se mais de 1 PDV/operador teve estorno no dia, permite escolher qual acompanhar
+            Swal.fire({
+                background: '#0b1120',
+                color: '#f8fafc',
+                width: 400,
+                padding: '1.35rem',
+                customClass: { popup: 'rounded-3xl border border-red-500/40 shadow-2xl' },
+                html: `
+                    <div class="text-left space-y-3 text-xs">
+                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center text-sm"><i class="fa-solid fa-rotate-left"></i></span>
+                                <div>
+                                    <h3 class="text-sm font-black text-white">Acompanhar PDV com Estorno</h3>
+                                    <span class="text-[11px] text-slate-400">Selecione o operador para auditar o caixa</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="Swal.close()" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="space-y-2">
+                            ${uniqueOps.map(op => `
+                                <button type="button" onclick="Swal.close(); enterAdminAuditMode('${op.operatorId}'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="w-full p-3 rounded-2xl bg-slate-950 hover:bg-slate-800/90 border border-red-500/30 flex items-center justify-between text-left transition-all">
+                                    <div>
+                                        <strong class="text-white font-black block">${op.operatorName}</strong>
+                                        <span class="text-[11px] text-red-300">${op.count} estorno(s) • ${formatBRL(op.total)}</span>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-xl bg-red-500/20 text-red-300 text-[11px] font-black">Auditar PDV →</span>
+                                </button>
+                            `).join('')}
                         </div>
                     </div>
                 `,
