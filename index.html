@@ -259,7 +259,7 @@
             </div>
 
             <!-- Navegação Central (Abas) -->
-            <nav class="hidden lg:flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 p-1 rounded-2xl">
+            <nav id="header-main-nav" class="hidden lg:flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 p-1 rounded-2xl">
                 <button id="nav-tab-pdv" onclick="switchTab('pdv')" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all bg-amber-500 text-slate-950">
                     <i class="fa-solid fa-cash-register"></i>
                     <span>Frente de Caixa</span>
@@ -308,7 +308,7 @@
         </div>
 
         <!-- Sub-navegação Tablet (md a lg) -->
-        <div class="flex lg:hidden md:flex hidden items-center gap-1.5 mt-2 pt-2 border-t border-slate-800/80 overflow-x-auto no-scrollbar">
+        <div id="header-tablet-nav" class="flex lg:hidden md:flex hidden items-center gap-1.5 mt-2 pt-2 border-t border-slate-800/80 overflow-x-auto no-scrollbar">
             <button onclick="switchTab('pdv')" data-subtab="pdv" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 shrink-0">Frente de Caixa</button>
             <button onclick="switchTab('produtos')" data-subtab="produtos" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 shrink-0">Produtos & Estoque</button>
             <button onclick="switchTab('equipe')" data-subtab="equipe" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 shrink-0">Equipe</button>
@@ -479,7 +479,7 @@
                         </div>
 
                         <!-- Faixa Superior de 4 KPIs -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                        <div id="admin-kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
                             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
                                 <div class="min-w-0">
                                     <span id="admin-kpi-rev-label" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Faturamento do Dia</span>
@@ -533,19 +533,26 @@
 
                         <!-- Operadores & Turnos Ativos -->
                         <div id="admin-lower-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch w-full">
-                            <div id="admin-sec-operators" class="w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-start gap-3 transition-all">
-                                <div class="flex items-center justify-between gap-3 shrink-0">
-                                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-users mr-1.5"></i>OPERADORES & CAIXA</span>
-                                    <span class="text-[11px] text-slate-400">Clique em Auditar para ver vendas</span>
+                            <div id="admin-sec-operators" class="h-full w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3 transition-all">
+                                <div class="flex items-center justify-between gap-2 min-h-[34px] shrink-0">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs shrink-0">
+                                            <i class="fa-solid fa-users"></i>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 block truncate">OPERADORES & CAIXA</span>
+                                            <span class="text-[11px] text-slate-400 block truncate">Acompanhe caixas abertos & turnos</span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div id="admin-operators-monitor-grid" class="grid grid-cols-1 gap-3 items-start flex-1 max-h-[260px] overflow-y-auto pr-1">
+                                <div id="admin-operators-monitor-grid" class="grid grid-cols-1 gap-3 items-stretch flex-1 h-[250px] overflow-y-auto pr-1">
                                     <!-- Preenchido via JS -->
                                 </div>
                             </div>
 
                             <!-- Card Automático (Ciclo de 7 dias): Sugestão de Promoção para Baixa Demanda -->
-                            <div id="admin-low-demand-promo-card" class="hidden w-full bg-slate-900 border border-purple-500/40 rounded-2xl p-4 flex flex-col justify-start gap-3 shadow-lg shadow-purple-500/5 transition-all">
-                                <div class="flex items-center justify-between gap-2 shrink-0">
+                            <div id="admin-low-demand-promo-card" class="hidden h-full w-full bg-slate-900 border border-purple-500/40 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-lg shadow-purple-500/5 transition-all">
+                                <div class="flex items-center justify-between gap-2 min-h-[34px] shrink-0">
                                     <div class="flex items-center gap-2 min-w-0">
                                         <span class="w-7 h-7 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs shrink-0">
                                             <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -560,14 +567,14 @@
                                         <span>Rechecar</span>
                                     </button>
                                 </div>
-                                <div id="admin-low-demand-promo-list" class="flex-1 flex flex-col gap-2 max-h-[260px] overflow-y-auto pr-1">
+                                <div id="admin-low-demand-promo-list" class="flex-1 flex flex-col gap-2 h-[250px] overflow-y-auto pr-1">
                                     <!-- Preenchido via JS -->
                                 </div>
                             </div>
 
                             <!-- Card Escala Semanal da Equipe -->
-                            <div id="admin-weekly-schedule-card" class="w-full bg-slate-900 border border-sky-500/40 rounded-2xl p-4 flex flex-col justify-start gap-3 shadow-lg shadow-sky-500/5 transition-all">
-                                <div class="flex items-center justify-between gap-2 shrink-0">
+                            <div id="admin-weekly-schedule-card" class="h-full w-full bg-slate-900 border border-sky-500/40 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-lg shadow-sky-500/5 transition-all">
+                                <div class="flex items-center justify-between gap-2 min-h-[34px] shrink-0">
                                     <div class="flex items-center gap-2 min-w-0">
                                         <span class="w-7 h-7 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs shrink-0">
                                             <i class="fa-solid fa-calendar-week"></i>
@@ -582,7 +589,28 @@
                                         <span>Editar</span>
                                     </button>
                                 </div>
-                                <div id="admin-weekly-schedule-list" class="flex-1 flex flex-col gap-2 max-h-[260px] overflow-y-auto pr-1">
+                                <div id="admin-weekly-schedule-list" class="flex-1 flex flex-col gap-2 h-[250px] overflow-y-auto pr-1">
+                                    <!-- Preenchido via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Card Dedicado de Estoque Crítico (Exibido ao clicar no atalho Estoque Crítico) -->
+                            <div id="admin-critical-stock-card" class="hidden h-full w-full bg-slate-900 border border-amber-500/40 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-lg shadow-amber-500/5 transition-all">
+                                <div class="flex items-center justify-between gap-2 min-h-[34px] shrink-0">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="w-7 h-7 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs shrink-0">
+                                            <i class="fa-solid fa-triangle-exclamation"></i>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300 block truncate">ITENS COM ESTOQUE CRÍTICO</span>
+                                            <span id="admin-critical-stock-sub" class="text-[11px] text-slate-400 block truncate">Reposição urgente no balcão</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="goToCriticalStockItems()" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-black shrink-0 transition-all">
+                                        Abrir Estoque
+                                    </button>
+                                </div>
+                                <div id="admin-critical-stock-list" class="flex-1 flex flex-col gap-2 h-[250px] overflow-y-auto pr-1">
                                     <!-- Preenchido via JS -->
                                 </div>
                             </div>
@@ -1297,6 +1325,23 @@
             const isAdmin = user.role === 'admin';
             const isRemoteMode = !isAdmin && Boolean(appState.remoteFromAdminId);
 
+            // Exibe o menu de abas (Frente de Caixa, Produtos & Estoque, Equipe) apenas para o Administrador
+            const mainNav = document.getElementById('header-main-nav');
+            const tabletNav = document.getElementById('header-tablet-nav');
+            const mobTabProdutos = document.getElementById('mob-tab-produtos');
+            const mobTabEquipe = document.getElementById('mob-tab-equipe');
+
+            if (mainNav) {
+                mainNav.classList.toggle('hidden', !isAdmin);
+                mainNav.classList.toggle('lg:flex', isAdmin);
+            }
+            if (tabletNav) {
+                tabletNav.classList.toggle('hidden', !isAdmin);
+                tabletNav.classList.toggle('md:flex', isAdmin);
+            }
+            if (mobTabProdutos) mobTabProdutos.classList.toggle('hidden', !isAdmin);
+            if (mobTabEquipe) mobTabEquipe.classList.toggle('hidden', !isAdmin);
+
             const remoteBanner = document.getElementById('remote-access-banner');
             const remoteOpLabel = document.getElementById('remote-access-operator-label');
             if (remoteBanner) {
@@ -1426,659 +1471,6 @@
             appState.peakDemandMode = !appState.peakDemandMode;
             saveState();
             applyRoleUI();
-        }
-
-        function handleHeaderShiftClick() {
-            const user = getCurrentUser();
-            if (!user) return;
-            if (user.role === 'admin') {
-                switchTab('pdv');
-                return;
-            }
-            toggleOperatorShift(user.id);
-        }
-
-        function toggleOperatorShift(operatorId) {
-            const op = appState.users.find(u => u.id === operatorId);
-            if (!op) return;
-
-            if (!op.shiftOpen) {
-                Swal.fire({
-                    background: '#0b1120',
-                    color: '#f8fafc',
-                    width: 400,
-                    padding: '1.35rem',
-                    customClass: { popup: 'rounded-3xl border border-slate-800 shadow-2xl' },
-                    html: `
-                        <div class="text-left space-y-3.5">
-                            <div class="flex items-center gap-3 pb-2.5 border-b border-slate-800">
-                                <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-base">
-                                    <i class="fa-solid fa-lock-open"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-base font-black text-white">Abrir Caixa</h3>
-                                    <span class="text-[11px] text-slate-400">${op.name}</span>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Fundo Inicial na Gaveta (R$)</label>
-                                <div class="flex items-center gap-2 bg-slate-950 border border-emerald-500/40 rounded-2xl px-3.5 py-2.5">
-                                    <span class="text-sm font-black text-emerald-400">R$</span>
-                                    <input id="swal-open-float" type="number" step="0.01" value="${(op.initialFloat || 100).toFixed(2)}" class="w-full bg-transparent text-lg font-black text-white outline-none">
-                                </div>
-                            </div>
-                        </div>
-                    `,
-                    showCancelButton: true,
-                    confirmButtonText: 'Abrir Caixa Agora',
-                    cancelButtonText: 'Cancelar',
-                    confirmButtonColor: '#10b981',
-                    preConfirm: () => parseFloat(document.getElementById('swal-open-float').value) || 0
-                }).then(res => {
-                    if (!res.isConfirmed) return;
-                    const now = new Date();
-                    op.shiftOpen = true;
-                    op.initialFloat = res.value;
-                    op.shiftOpenedDate = getTodayStr();
-                    op.shiftOpenedHour = now.getHours();
-                    op.shiftOpenedAt = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-                    saveState();
-                    applyRoleUI();
-                    renderAdminMonitorPanel();
-                });
-                return;
-            }
-
-            const today = getTodayStr();
-            const opSales = appState.sales.filter(s => s.operatorId === op.id && s.date === today && s.status !== 'refunded');
-            const totalSold = opSales.reduce((a, s) => a + s.total, 0);
-            const cashIn = opSales.reduce((a, s) => a + (s.payments || []).filter(p => p.method === 'Dinheiro').reduce((x, y) => x + y.amount, 0), 0);
-            const sangriasOut = appState.sangrias.filter(sg => sg.operatorId === op.id && sg.date === today).reduce((a, sg) => a + sg.amount, 0);
-            const expectedDrawer = Number(((op.initialFloat || 0) + cashIn - sangriasOut).toFixed(2));
-
-            Swal.fire({
-                background: '#0b1120',
-                color: '#f8fafc',
-                width: 440,
-                padding: '1.35rem',
-                customClass: { popup: 'rounded-3xl border border-slate-800 shadow-2xl' },
-                html: `
-                    <div class="text-left space-y-3.5">
-                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 text-white flex items-center justify-center text-base shadow-lg shadow-red-500/20">
-                                    <i class="fa-solid fa-lock"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-base sm:text-lg font-black text-white leading-tight">Fechar Caixa</h3>
-                                    <span class="text-[11px] text-slate-400">${op.name} • Aberto em ${op.shiftOpenedAt || 'Hoje'}</span>
-                                </div>
-                            </div>
-                            <button type="button" onclick="Swal.close()" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
-                                <i class="fa-solid fa-xmark text-xs"></i>
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2">
-                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5">
-                                <span class="text-[10px] font-bold uppercase text-slate-400 block">Atendimentos</span>
-                                <strong class="text-sm font-black text-white">${opSales.length} venda(s)</strong>
-                            </div>
-                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5">
-                                <span class="text-[10px] font-bold uppercase text-slate-400 block">Total Vendido</span>
-                                <strong class="text-sm font-black text-sky-400">${formatBRL(totalSold)}</strong>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2 text-xs">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Conferência em Espécie (Gaveta)</span>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400"><i class="fa-solid fa-vault mr-1.5 text-slate-500"></i>Fundo Inicial:</span>
-                                <strong class="text-white">${formatBRL(op.initialFloat || 0)}</strong>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400"><i class="fa-solid fa-arrow-trend-up mr-1.5 text-emerald-400"></i>Entradas em Dinheiro:</span>
-                                <strong class="text-emerald-400">+ ${formatBRL(cashIn)}</strong>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400"><i class="fa-solid fa-hand-holding-dollar mr-1.5 text-amber-400"></i>Sangrias Retiradas:</span>
-                                <strong class="text-amber-400">- ${formatBRL(sangriasOut)}</strong>
-                            </div>
-                        </div>
-
-                        <div class="bg-gradient-to-r from-amber-500/15 to-orange-500/10 border border-amber-500/40 rounded-2xl p-3.5 flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] font-black uppercase tracking-wider text-amber-400 block">Saldo Esperado na Gaveta</span>
-                                <span class="text-[11px] text-slate-400">Valor físico para conferência</span>
-                            </div>
-                            <strong class="text-xl font-black text-amber-300">${formatBRL(expectedDrawer)}</strong>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2.5 pt-1">
-                            <button type="button" onclick="Swal.close()" class="py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-all">Manter Aberto</button>
-                            <button type="button" onclick="openDrawerCountModal('${op.id}', ${expectedDrawer})" class="py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-rose-500/20 transition-all">
-                                <i class="fa-solid fa-lock"></i>
-                                <span>Confirmar Fechamento</span>
-                            </button>
-                        </div>
-                    </div>
-                `,
-                showConfirmButton: false
-            });
-        }
-
-        function openDrawerCountModal(operatorId, expectedDrawer) {
-            const op = appState.users.find(u => u.id === operatorId);
-            if (!op) return;
-
-            Swal.fire({
-                background: '#0b1120',
-                color: '#f8fafc',
-                width: 420,
-                padding: '1.35rem',
-                customClass: { popup: 'rounded-3xl border border-slate-800 shadow-2xl' },
-                html: `
-                    <div class="text-left space-y-3.5">
-                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-base">
-                                    <i class="fa-solid fa-coins"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-base font-black text-white">Conferência da Gaveta</h3>
-                                    <span class="text-[11px] text-slate-400">${op.name} • Informe o dinheiro contado</span>
-                                </div>
-                            </div>
-                            <button type="button" onclick="Swal.close()" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center">
-                                <i class="fa-solid fa-xmark text-xs"></i>
-                            </button>
-                        </div>
-
-                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex items-center justify-between text-xs">
-                            <span class="text-slate-400">Saldo Esperado no Sistema:</span>
-                            <strong class="text-amber-400 font-black">${formatBRL(expectedDrawer)}</strong>
-                        </div>
-
-                        <div class="space-y-1.5">
-                            <label class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Valor Contado na Gaveta (R$)</label>
-                            <div class="flex items-center gap-2 bg-slate-950 border-2 border-emerald-500/60 rounded-2xl px-3.5 py-3">
-                                <span class="text-base font-black text-emerald-400 whitespace-nowrap">R$</span>
-                                <input id="drawer-counted-input" type="text" inputmode="decimal" value="${Number(expectedDrawer).toFixed(2).replace('.', ',')}" class="w-full bg-transparent text-xl font-black text-amber-300 outline-none">
-                            </div>
-                        </div>
-
-                        <div id="drawer-diff-banner" class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-xs">
-                            <span class="text-emerald-400 font-bold">Caixa Exato (Sem diferença)</span>
-                            <strong class="text-emerald-400 font-black">R$ 0,00</strong>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2.5 pt-1">
-                            <button type="button" onclick="toggleOperatorShift('${op.id}')" class="py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">← Voltar</button>
-                            <button type="button" id="btn-finish-shift-count" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20">
-                                <i class="fa-solid fa-check-double"></i>
-                                <span>Encerrar Turno</span>
-                            </button>
-                        </div>
-                    </div>
-                `,
-                showConfirmButton: false,
-                didOpen: () => {
-                    const inp = document.getElementById('drawer-counted-input');
-                    const diffBox = document.getElementById('drawer-diff-banner');
-                    const updateDiff = () => {
-                        const val = parseFloat(String(inp.value || '').replace(',', '.')) || 0;
-                        const diff = Number((val - expectedDrawer).toFixed(2));
-                        if (Math.abs(diff) < 0.005) {
-                            diffBox.className = 'p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-xs';
-                            diffBox.innerHTML = `<span class="text-emerald-400 font-bold">Caixa Exato (Sem diferença)</span><strong class="text-emerald-400 font-black">R$ 0,00</strong>`;
-                        } else if (diff > 0) {
-                            diffBox.className = 'p-3 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-between text-xs';
-                            diffBox.innerHTML = `<span class="text-sky-400 font-bold">Sobra de Caixa</span><strong class="text-sky-400 font-black">+ ${formatBRL(diff)}</strong>`;
-                        } else {
-                            diffBox.className = 'p-3 rounded-2xl bg-red-500/10 border border-red-500/40 flex items-center justify-between text-xs';
-                            diffBox.innerHTML = `<span class="text-red-400 font-bold">Quebra / Falta na Gaveta</span><strong class="text-red-400 font-black">- ${formatBRL(Math.abs(diff))}</strong>`;
-                        }
-                    };
-                    if (inp) {
-                        inp.focus();
-                        inp.select();
-                        inp.addEventListener('input', updateDiff);
-                    }
-                    const finishBtn = document.getElementById('btn-finish-shift-count');
-                    if (finishBtn) {
-                        finishBtn.onclick = () => {
-                            const counted = parseFloat(String(inp.value || '').replace(',', '.')) || 0;
-                            op.shiftOpen = false;
-                            op.shiftOpenedAt = null;
-                            op.shiftOpenedDate = null;
-                            op.shiftOpenedHour = null;
-                            saveState();
-                            applyRoleUI();
-                            renderAdminMonitorPanel();
-
-                            Swal.fire({
-                                background: '#0b1120',
-                                color: '#f8fafc',
-                                width: 390,
-                                padding: '1.5rem',
-                                customClass: { popup: 'rounded-3xl border border-emerald-500/40 shadow-2xl' },
-                                html: `
-                                    <div class="text-center space-y-3">
-                                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
-                                            <i class="fa-solid fa-circle-check"></i>
-                                        </div>
-                                        <h3 class="text-lg font-black text-white">Caixa fechado com sucesso</h3>
-                                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-1 text-xs text-left">
-                                            <div class="flex justify-between"><span class="text-slate-400">Saldo Esperado:</span><strong class="text-slate-200">${formatBRL(expectedDrawer)}</strong></div>
-                                            <div class="flex justify-between"><span class="text-slate-400">Valor Contado:</span><strong class="text-emerald-400">${formatBRL(counted)}</strong></div>
-                                        </div>
-                                    </div>
-                                `,
-                                confirmButtonText: 'OK',
-                                confirmButtonColor: '#10b981'
-                            });
-                        };
-                    }
-                }
-            });
-        }
-
-        // =========================================================================
-        // CHECAGEM AUTOMÁTICA A CADA 7 DIAS (BAIXA DEMANDA) & COMBOS / PROMOÇÕES
-        // =========================================================================
-        function runWeeklyLowDemandCheck(force = false) {
-            const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-            const now = Date.now();
-            if (!force && appState.lastWeeklyDemandCheckAt && (now - appState.lastWeeklyDemandCheckAt) < SEVEN_DAYS_MS) {
-                return;
-            }
-
-            const cutoff = now - SEVEN_DAYS_MS;
-            const soldQtyByProduct = {};
-            appState.sales.forEach(s => {
-                if (s.status === 'refunded') return;
-                const saleTs = s.date ? new Date(`${s.date}T12:00:00`).getTime() : now;
-                if (saleTs >= cutoff) {
-                    (s.items || []).forEach(it => {
-                        soldQtyByProduct[it.productId] = (soldQtyByProduct[it.productId] || 0) + it.qty;
-                    });
-                }
-            });
-
-            const suggestions = appState.products
-                .filter(p => !p.isCombo && p.stock > 0 && !(p.promoOriginalPrice && p.promoOriginalPrice > p.price))
-                .map(p => ({
-                    productId: p.id,
-                    name: p.name,
-                    category: p.category,
-                    price: p.price,
-                    stock: p.stock,
-                    sold7d: soldQtyByProduct[p.id] || 0
-                }))
-                .filter(item => item.sold7d <= 1)
-                .sort((a, b) => a.sold7d - b.sold7d || b.stock - a.stock)
-                .slice(0, 6);
-
-            appState.lowDemandSuggestions = suggestions;
-            appState.lastWeeklyDemandCheckAt = now;
-            saveState();
-            if (force) renderLowDemandPromoCard();
-        }
-
-        function renderLowDemandPromoCard() {
-            const card = document.getElementById('admin-low-demand-promo-card');
-            const listEl = document.getElementById('admin-low-demand-promo-list');
-            const infoEl = document.getElementById('admin-low-demand-cycle-info');
-            if (!card || !listEl) return;
-
-            const suggestions = (appState.lowDemandSuggestions || []).filter(s => {
-                const prod = appState.products.find(p => p.id === s.productId);
-                return prod && prod.stock > 0 && !(prod.promoOriginalPrice && prod.promoOriginalPrice > prod.price);
-            });
-
-            if (!suggestions.length) {
-                card.classList.add('hidden');
-                return;
-            }
-
-            card.classList.remove('hidden');
-            if (infoEl && appState.lastWeeklyDemandCheckAt) {
-                const nextDate = new Date(appState.lastWeeklyDemandCheckAt + 7 * 24 * 60 * 60 * 1000);
-                infoEl.textContent = `Checagem a cada 7 dias • Próxima: ${String(nextDate.getDate()).padStart(2, '0')}/${String(nextDate.getMonth() + 1).padStart(2, '0')}/${nextDate.getFullYear()}`;
-            }
-
-            listEl.innerHTML = suggestions.map(item => `
-                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
-                            <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] font-bold text-slate-300">${item.category}</span>
-                            <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 text-[9px] font-extrabold">${item.sold7d} venda(s) / 7d</span>
-                        </div>
-                        <strong class="text-xs font-black text-white block truncate mt-0.5">${item.name}</strong>
-                        <span class="text-[10px] text-slate-400">Atual: <strong class="text-emerald-400">${formatBRL(item.price)}</strong> • Estoque: ${item.stock} un.</span>
-                    </div>
-                    <button type="button" onclick="openComboPromoModal('promo', '${item.productId}')" class="px-2.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-[11px] font-black shrink-0 transition-all">
-                        <i class="fa-solid fa-tag mr-1"></i>Anunciar
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        function openComboPromoModal(defaultTab = 'combo', preselectProductId = null) {
-            window._activeComboPromoTab = defaultTab;
-            const regularProducts = appState.products.filter(p => !p.isCombo);
-            const selectedProd = regularProducts.find(p => p.id === preselectProductId) || regularProducts[0];
-
-            Swal.fire({
-                background: '#0b1120',
-                color: '#f8fafc',
-                width: 470,
-                padding: '1.35rem',
-                customClass: { popup: 'rounded-3xl border border-slate-800 shadow-2xl' },
-                html: `
-                    <div class="text-left space-y-3.5">
-                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-10 h-10 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-base">
-                                    <i class="fa-solid fa-tags"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-base font-black text-white">Criar Combo ou Promoção</h3>
-                                    <span class="text-[11px] text-slate-400">Aumente o ticket médio com ofertas no PDV</span>
-                                </div>
-                            </div>
-                            <button type="button" onclick="Swal.close()" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center">
-                                <i class="fa-solid fa-xmark text-xs"></i>
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2">
-                            <button type="button" id="tab-btn-combo" onclick="switchComboPromoTab('combo')" class="py-2.5 rounded-xl border text-xs font-black transition-all">
-                                <i class="fa-solid fa-layer-group mr-1"></i>Montar Combo
-                            </button>
-                            <button type="button" id="tab-btn-promo" onclick="switchComboPromoTab('promo')" class="py-2.5 rounded-xl border text-xs font-black transition-all">
-                                <i class="fa-solid fa-percent mr-1"></i>Promoção em Produto
-                            </button>
-                        </div>
-
-                        <div id="cp-panel-combo" class="space-y-3">
-                            <div>
-                                <label class="text-[11px] font-bold text-slate-300 block mb-1">Nome do Combo</label>
-                                <input id="cp-combo-name" type="text" placeholder="Ex.: Combo Coxinha + Refri" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
-                            </div>
-                            <div class="max-h-40 overflow-y-auto space-y-1.5 pr-1">
-                                ${regularProducts.map(p => `
-                                    <div class="p-2 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2 text-xs">
-                                        <label class="flex items-center gap-2 min-w-0 cursor-pointer">
-                                            <input type="checkbox" onchange="recalcComboSum()" data-pid="${p.id}" data-price="${p.price}" class="cp-combo-check accent-purple-500">
-                                            <span class="truncate text-white font-semibold">${p.name}</span>
-                                        </label>
-                                        <div class="flex items-center gap-2 shrink-0">
-                                            <span class="text-slate-400">${formatBRL(p.price)}</span>
-                                            <input type="number" min="1" value="1" oninput="recalcComboSum()" data-qty-for="${p.id}" class="w-12 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1 text-center text-white font-bold">
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex items-center justify-between gap-3">
-                                <div class="w-36">
-                                    <label class="text-[10px] font-bold uppercase text-emerald-400 block mb-1">Preço Combo (R$)</label>
-                                    <input id="cp-combo-price" type="number" step="0.01" placeholder="0.00" oninput="window._comboPriceManualOverride = true" class="w-full bg-slate-900 border border-emerald-500/50 rounded-xl px-2.5 py-1.5 text-sm font-black text-emerald-400">
-                                </div>
-                                <div class="flex-1">
-                                    <label class="text-[10px] font-bold uppercase text-amber-400 block mb-1">Expira em</label>
-                                    <input id="cp-combo-expires" type="date" min="${getTodayStr()}" value="${getDefaultPromoExpiryStr(7)}" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white">
-                                </div>
-                            </div>
-                            <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-                                <span class="text-slate-400">Soma Normal dos Itens:</span>
-                                <strong id="cp-combo-normal-sum" class="text-sm font-black text-slate-300">R$ 0,00</strong>
-                            </div>
-                            <div id="cp-combo-promo-preview" class="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-xs">
-                                <span class="text-emerald-400 font-bold">Preço Promocional Automático (-15%):</span>
-                                <strong id="cp-combo-promo-auto-val" class="text-emerald-300 font-black">R$ 0,00</strong>
-                            </div>
-                        </div>
-
-                        <div id="cp-panel-promo" class="hidden space-y-3">
-                            <div>
-                                <label class="text-[11px] font-bold text-slate-300 block mb-1">Escolha o Produto para Promoção</label>
-                                <select id="cp-promo-product" onchange="updatePromoProductPreview()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white">
-                                    ${regularProducts.map(p => {
-                                        const base = p.promoOriginalPrice || p.price;
-                                        return `<option value="${p.id}" ${selectedProd && p.id === selectedProd.id ? 'selected' : ''}>${p.name} (Atual: ${formatBRL(base)})</option>`;
-                                    }).join('')}
-                                </select>
-                            </div>
-                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex items-center justify-between gap-3">
-                                <div>
-                                    <span class="text-[10px] font-bold uppercase text-slate-400 block">Preço Original</span>
-                                    <strong id="cp-promo-orig-display" class="text-sm font-black text-white">R$ 0,00</strong>
-                                </div>
-                                <div class="w-36">
-                                    <label class="text-[10px] font-bold uppercase text-emerald-400 block mb-1">Preço Promocional (R$)</label>
-                                    <input id="cp-promo-new-price" type="text" inputmode="decimal" oninput="recalcPromoDiscount()" class="w-full bg-slate-900 border border-emerald-500/60 rounded-xl px-2.5 py-1.5 text-sm font-black text-emerald-400">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="text-[10px] font-bold uppercase text-amber-400 block mb-1">Data de Expiração da Promoção</label>
-                                <input id="cp-promo-expires" type="date" min="${getTodayStr()}" value="${selectedProd && selectedProd.promoExpiresAt ? selectedProd.promoExpiresAt : getDefaultPromoExpiryStr(7)}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
-                            </div>
-                            <div id="cp-promo-discount-badge" class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-xs">
-                                <span class="text-emerald-400 font-bold">Redução de preço aplicada:</span>
-                                <strong id="cp-promo-pct-val" class="text-emerald-300 font-black">15% OFF</strong>
-                            </div>
-                        </div>
-
-                        <button type="button" onclick="saveComboOrPromo()" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20">
-                            <i class="fa-solid fa-check"></i>
-                            <span>Publicar no Caixa Agora</span>
-                        </button>
-                    </div>
-                `,
-                showConfirmButton: false,
-                didOpen: () => {
-                    window._comboPriceManualOverride = false;
-                    switchComboPromoTab(defaultTab);
-                    updatePromoProductPreview();
-                }
-            });
-        }
-
-        function switchComboPromoTab(tab) {
-            window._activeComboPromoTab = tab || 'combo';
-            const isCombo = window._activeComboPromoTab === 'combo';
-            const comboBtn = document.getElementById('tab-btn-combo');
-            const promoBtn = document.getElementById('tab-btn-promo');
-            const comboPanel = document.getElementById('cp-panel-combo');
-            const promoPanel = document.getElementById('cp-panel-promo');
-
-            if (comboBtn) {
-                comboBtn.className = isCombo
-                    ? 'py-2.5 rounded-xl border border-purple-500 bg-purple-500/20 text-purple-200 text-xs font-black transition-all'
-                    : 'py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-white text-xs font-black transition-all';
-            }
-            if (promoBtn) {
-                promoBtn.className = !isCombo
-                    ? 'py-2.5 rounded-xl border border-emerald-500 bg-emerald-500/20 text-emerald-200 text-xs font-black transition-all'
-                    : 'py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-white text-xs font-black transition-all';
-            }
-            if (comboPanel) comboPanel.classList.toggle('hidden', !isCombo);
-            if (promoPanel) promoPanel.classList.toggle('hidden', isCombo);
-            if (isCombo) recalcComboSum();
-            else recalcPromoDiscount();
-        }
-
-        function recalcComboSum() {
-            let sum = 0;
-            let checkedCount = 0;
-            document.querySelectorAll('.cp-combo-check:checked').forEach(chk => {
-                checkedCount += 1;
-                const pid = chk.getAttribute('data-pid');
-                const unitPrice = parseFloat(chk.getAttribute('data-price')) || 0;
-                const qty = Math.max(1, parseInt(document.querySelector(`[data-qty-for="${pid}"]`)?.value, 10) || 1);
-                sum += unitPrice * qty;
-            });
-            const sumEl = document.getElementById('cp-combo-normal-sum');
-            if (sumEl) sumEl.textContent = formatBRL(sum);
-
-            const promoDiscountRate = 0.15;
-            const promoPrice = checkedCount > 0 ? Number((sum * (1 - promoDiscountRate)).toFixed(2)) : 0;
-
-            const autoValEl = document.getElementById('cp-combo-promo-auto-val');
-            if (autoValEl) autoValEl.textContent = formatBRL(promoPrice);
-
-            const priceInp = document.getElementById('cp-combo-price');
-            if (priceInp && !window._comboPriceManualOverride) {
-                priceInp.value = checkedCount > 0 ? promoPrice.toFixed(2) : '';
-            }
-        }
-
-        function updatePromoProductPreview() {
-            const sel = document.getElementById('cp-promo-product');
-            const origEl = document.getElementById('cp-promo-orig-display');
-            const priceInp = document.getElementById('cp-promo-new-price');
-            if (!sel) return;
-
-            const prod = appState.products.find(p => p.id === sel.value);
-            if (!prod) return;
-
-            const origPrice = Number(prod.promoOriginalPrice || prod.price || 0);
-            if (origEl) origEl.textContent = formatBRL(origPrice);
-
-            if (priceInp) {
-                const suggested = prod.promoOriginalPrice && prod.promoOriginalPrice > prod.price
-                    ? Number(prod.price)
-                    : Number((origPrice * 0.85).toFixed(2));
-                priceInp.value = suggested.toFixed(2).replace('.', ',');
-            }
-            recalcPromoDiscount();
-        }
-
-        function recalcPromoDiscount() {
-            const sel = document.getElementById('cp-promo-product');
-            const priceInp = document.getElementById('cp-promo-new-price');
-            const badgeEl = document.getElementById('cp-promo-discount-badge');
-            const pctEl = document.getElementById('cp-promo-pct-val');
-            if (!sel || !priceInp || !badgeEl || !pctEl) return;
-
-            const prod = appState.products.find(p => p.id === sel.value);
-            const origPrice = Number(prod?.promoOriginalPrice || prod?.price || 0);
-            const newPrice = parseFloat(String(priceInp.value || '').replace(',', '.')) || 0;
-
-            if (origPrice > 0 && newPrice > 0 && newPrice < origPrice) {
-                const diff = origPrice - newPrice;
-                const pct = Math.round((diff / origPrice) * 100);
-                badgeEl.className = 'p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-xs';
-                badgeEl.innerHTML = `<span class="text-emerald-400 font-bold">Redução de ${formatBRL(diff)} no preço:</span><strong id="cp-promo-pct-val" class="text-emerald-300 font-black">${pct}% OFF</strong>`;
-            } else {
-                badgeEl.className = 'p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs';
-                badgeEl.innerHTML = `<span class="text-slate-400 font-semibold">Informe um valor menor que ${formatBRL(origPrice)}</span><strong id="cp-promo-pct-val" class="text-slate-400 font-black">0% OFF</strong>`;
-            }
-        }
-
-        function saveComboOrPromo() {
-            const mode = window._activeComboPromoTab || 'combo';
-            if (mode === 'combo') {
-                const name = (document.getElementById('cp-combo-name')?.value || '').trim();
-                const price = parseFloat(String(document.getElementById('cp-combo-price')?.value || '').replace(',', '.')) || 0;
-                const expiresAt = document.getElementById('cp-combo-expires')?.value || getDefaultPromoExpiryStr(7);
-                const selectedItems = [];
-                let normalSum = 0;
-
-                document.querySelectorAll('.cp-combo-check:checked').forEach(chk => {
-                    const pid = chk.getAttribute('data-pid');
-                    const unitPrice = parseFloat(chk.getAttribute('data-price')) || 0;
-                    const qty = Math.max(1, parseInt(document.querySelector(`[data-qty-for="${pid}"]`)?.value, 10) || 1);
-                    selectedItems.push({ productId: pid, qty });
-                    normalSum += unitPrice * qty;
-                });
-
-                if (!name) {
-                    Swal.showValidationMessage('Informe o nome do combo.');
-                    return;
-                }
-                if (!selectedItems.length) {
-                    Swal.showValidationMessage('Selecione pelo menos 1 produto para o combo.');
-                    return;
-                }
-                if (price <= 0) {
-                    Swal.showValidationMessage('Informe um preço válido para o combo.');
-                    return;
-                }
-
-                appState.products.push({
-                    id: `p-combo-${Date.now()}`,
-                    name,
-                    category: 'Combos',
-                    price: Number(price.toFixed(2)),
-                    promoOriginalPrice: normalSum > price ? Number(normalSum.toFixed(2)) : null,
-                    promoExpiresAt: expiresAt,
-                    cost: Number((normalSum * 0.4).toFixed(2)),
-                    stock: 99,
-                    minStock: 1,
-                    icon: 'fa-layer-group',
-                    isCombo: true,
-                    comboItems: selectedItems
-                });
-                saveState();
-                Swal.close();
-                renderStockPage();
-                renderPDVProducts();
-                renderAdminMonitorPanel();
-                Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Combo publicado no Caixa!', background: '#0b1120', color: '#f8fafc', timer: 2000, showConfirmButton: false });
-                return;
-            }
-
-            const prodId = document.getElementById('cp-promo-product')?.value;
-            const newPrice = parseFloat(String(document.getElementById('cp-promo-new-price')?.value || '').replace(',', '.')) || 0;
-            const expiresAt = document.getElementById('cp-promo-expires')?.value || getDefaultPromoExpiryStr(7);
-            const prod = appState.products.find(p => p.id === prodId);
-            if (!prod) return;
-
-            const origPrice = Number(prod.promoOriginalPrice || prod.price);
-            if (newPrice <= 0 || newPrice >= origPrice) {
-                Swal.showValidationMessage('O preço promocional deve ser menor que o preço original.');
-                return;
-            }
-
-            prod.promoOriginalPrice = origPrice;
-            prod.price = Number(newPrice.toFixed(2));
-            prod.promoExpiresAt = expiresAt;
-            prod.promoCount = Number(prod.promoCount || 0) + 1;
-            appState.promoHistoryLog = appState.promoHistoryLog || [];
-            appState.promoHistoryLog.push({
-                id: `PR-${Date.now().toString().slice(-4)}`,
-                date: getTodayStr(),
-                productId: prod.id,
-                productName: prod.name,
-                originalPrice: origPrice,
-                promoPrice: prod.price,
-                expiresAt
-            });
-            saveState();
-            Swal.close();
-            renderStockPage();
-            renderPDVProducts();
-            renderLowDemandPromoCard();
-            renderAdminMonitorPanel();
-            Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Promoção ativada no Caixa!', background: '#0b1120', color: '#f8fafc', timer: 2000, showConfirmButton: false });
-        }
-
-        function removeProductPromo(productId) {
-            const prod = appState.products.find(p => p.id === productId);
-            if (!prod) return;
-            if (prod.isCombo) {
-                appState.products = appState.products.filter(p => p.id !== productId);
-            } else if (prod.promoOriginalPrice) {
-                prod.price = Number(prod.promoOriginalPrice);
-                prod.promoOriginalPrice = null;
-                prod.promoExpiresAt = null;
-            }
-            saveState();
-            renderStockPage();
-            renderPDVProducts();
-            renderLowDemandPromoCard();
             renderAdminMonitorPanel();
         }
 
@@ -3254,8 +2646,8 @@
             document.querySelectorAll('.admin-monitor-filter-btn').forEach(btn => {
                 const active = btn.getAttribute('data-amf') === appState.adminMonitorFilter;
                 btn.className = active
-                    ? 'admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950'
-                    : 'admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
+                    ? 'admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 bg-amber-500 text-slate-950'
+                    : 'admin-monitor-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 bg-slate-800 text-slate-300 hover:text-white';
             });
             renderAdminMonitorPanel();
         }
@@ -3499,6 +2891,310 @@
             }).join('');
         }
 
+        function runWeeklyLowDemandCheck(force = false) {
+            const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+            const nowMs = Date.now();
+            const lastCheck = appState.lastWeeklyDemandCheckAt ? new Date(appState.lastWeeklyDemandCheckAt).getTime() : 0;
+
+            if (!force && lastCheck && (nowMs - lastCheck) < SEVEN_DAYS_MS && Array.isArray(appState.lowDemandSuggestions) && appState.lowDemandSuggestions.length) {
+                return;
+            }
+
+            const cutoffDate = new Date(nowMs - SEVEN_DAYS_MS);
+            const cutoffStr = `${cutoffDate.getFullYear()}-${String(cutoffDate.getMonth() + 1).padStart(2, '0')}-${String(cutoffDate.getDate()).padStart(2, '0')}`;
+
+            const soldMap = {};
+            (appState.sales || []).forEach(s => {
+                if (s.status === 'refunded' || (s.date && s.date < cutoffStr)) return;
+                (s.items || []).forEach(it => {
+                    soldMap[it.productId] = (soldMap[it.productId] || 0) + Number(it.qty || 0);
+                });
+            });
+
+            const candidates = (appState.products || [])
+                .filter(p => !p.isCombo && Number(p.stock || 0) > 0 && !(p.promoOriginalPrice && Number(p.promoOriginalPrice) > Number(p.price)))
+                .map(p => ({
+                    productId: p.id,
+                    name: p.name,
+                    category: p.category,
+                    price: Number(p.price || 0),
+                    stock: Number(p.stock || 0),
+                    sold7d: soldMap[p.id] || 0
+                }))
+                .sort((a, b) => a.sold7d - b.sold7d || b.stock - a.stock)
+                .slice(0, 4);
+
+            appState.lowDemandSuggestions = candidates;
+            appState.lastWeeklyDemandCheckAt = new Date(nowMs).toISOString();
+            saveState();
+
+            if (force) {
+                renderLowDemandPromoCard();
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Análise de baixa demanda atualizada!',
+                    background: '#0b1120',
+                    color: '#f8fafc',
+                    timer: 1800,
+                    showConfirmButton: false
+                });
+            }
+        }
+
+        function renderLowDemandPromoCard() {
+            const cardEl = document.getElementById('admin-low-demand-promo-card');
+            const listEl = document.getElementById('admin-low-demand-promo-list');
+            const infoEl = document.getElementById('admin-low-demand-cycle-info');
+            if (!cardEl || !listEl) return;
+
+            const activeFilter = appState.adminMonitorFilter || 'all';
+            if (activeFilter === 'operators' || activeFilter === 'stock') {
+                cardEl.classList.add('hidden');
+                return;
+            }
+
+            const suggestions = (appState.lowDemandSuggestions || []).filter(item => {
+                const prod = appState.products.find(p => p.id === item.productId);
+                return prod && Number(prod.stock || 0) > 0 && !(prod.promoOriginalPrice && Number(prod.promoOriginalPrice) > Number(prod.price));
+            });
+
+            if (!suggestions.length) {
+                cardEl.classList.add('hidden');
+                return;
+            }
+
+            cardEl.classList.remove('hidden');
+            if (infoEl) {
+                const base = appState.lastWeeklyDemandCheckAt ? new Date(appState.lastWeeklyDemandCheckAt) : new Date();
+                const next = new Date(base.getTime() + 7 * 24 * 60 * 60 * 1000);
+                const nextStr = `${String(next.getDate()).padStart(2, '0')}/${String(next.getMonth() + 1).padStart(2, '0')}/${next.getFullYear()}`;
+                infoEl.textContent = `Checagem a cada 7 dias • Próxima: ${nextStr}`;
+            }
+
+            listEl.innerHTML = suggestions.map(item => {
+                const prod = appState.products.find(p => p.id === item.productId) || item;
+                return `
+                    <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-purple-500/40 flex items-center justify-between gap-2 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] font-bold text-slate-300">${prod.category}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[9px] font-black">${item.sold7d} venda(s) / 7d</span>
+                            </div>
+                            <strong class="text-xs font-black text-white block truncate mt-0.5">${prod.name}</strong>
+                            <span class="text-[10px] text-slate-400">Atual: <strong class="text-emerald-400">${formatBRL(prod.price)}</strong> • Estoque: ${prod.stock} un.</span>
+                        </div>
+                        <button type="button" onclick="openAdvertiseLowDemandModal('${prod.id}')" class="px-2.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-[11px] font-black flex items-center gap-1 shrink-0 transition-all">
+                            <i class="fa-solid fa-tag text-[10px]"></i>
+                            <span>Anunciar</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAdvertiseLowDemandModal(productId) {
+            const p = appState.products.find(x => x.id === productId);
+            if (!p) return;
+            const suggestedPrice = Math.max(1, Number((Number(p.price || 0) * 0.8).toFixed(2)));
+            const defaultExpiry = getDefaultPromoExpiryStr(7);
+
+            Swal.fire({
+                background: '#0b1120',
+                color: '#f8fafc',
+                width: 400,
+                padding: '1.35rem',
+                customClass: { popup: 'rounded-3xl border border-purple-500/40 shadow-2xl' },
+                html: `
+                    <div class="text-left space-y-3 text-xs">
+                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+                            <div>
+                                <h3 class="text-sm font-black text-white">Anunciar Promoção Relâmpago</h3>
+                                <span class="text-[11px] text-slate-400">${p.name}</span>
+                            </div>
+                            <button type="button" onclick="Swal.close()" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="font-bold text-slate-300 block mb-1">Preço Original</label>
+                                <input type="text" disabled value="${formatBRL(p.price)}" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-400">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-300 block mb-1">Preço Promocional (R$)</label>
+                                <input id="swal-promo-price" type="number" step="0.01" value="${suggestedPrice.toFixed(2)}" class="w-full bg-slate-950 border border-purple-500/50 rounded-xl px-3 py-2 text-white font-black">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-300 block mb-1">Válido até</label>
+                            <input id="swal-promo-exp" type="date" value="${defaultExpiry}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Ativar Promoção',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#a855f7',
+                preConfirm: () => {
+                    const promoPrice = parseFloat(document.getElementById('swal-promo-price').value) || 0;
+                    if (promoPrice <= 0 || promoPrice >= Number(p.price)) {
+                        Swal.showValidationMessage('O preço promocional deve ser menor que o preço original.');
+                        return false;
+                    }
+                    return {
+                        promoPrice: Number(promoPrice.toFixed(2)),
+                        expiresAt: document.getElementById('swal-promo-exp').value || defaultExpiry
+                    };
+                }
+            }).then(res => {
+                if (!res.isConfirmed) return;
+                p.promoOriginalPrice = Number(p.price);
+                p.price = res.value.promoPrice;
+                p.promoExpiresAt = res.value.expiresAt;
+                p.promoCount = Number(p.promoCount || 0) + 1;
+                appState.promoHistoryLog = appState.promoHistoryLog || [];
+                appState.promoHistoryLog.push({
+                    productId: p.id,
+                    productName: p.name,
+                    promoPrice: res.value.promoPrice,
+                    date: getTodayStr()
+                });
+                saveState();
+                renderPDVProducts();
+                renderStockPage();
+                renderAdminMonitorPanel();
+            });
+        }
+
+        function removeProductPromo(productId) {
+            const p = appState.products.find(x => x.id === productId);
+            if (!p) return;
+            if (p.promoOriginalPrice && Number(p.promoOriginalPrice) > Number(p.price)) {
+                p.price = Number(p.promoOriginalPrice);
+            }
+            p.promoOriginalPrice = null;
+            p.promoExpiresAt = null;
+            saveState();
+            renderPDVProducts();
+            renderStockPage();
+            renderAdminMonitorPanel();
+        }
+
+        function openComboPromoModal() {
+            const singleItems = appState.products.filter(p => !p.isCombo && Number(p.stock || 0) > 0);
+            if (singleItems.length < 2) return;
+            Swal.fire({
+                title: 'Criar Combo Promocional',
+                background: '#0f172a',
+                color: '#f8fafc',
+                html: `
+                    <div class="text-left space-y-2.5 text-xs mt-2">
+                        <div>
+                            <label class="font-bold text-slate-300 block mb-1">Nome do Combo</label>
+                            <input id="swal-combo-name" type="text" placeholder="Ex.: Combo Café + Pão de Queijo" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="font-bold text-slate-300 block mb-1">Item 1</label>
+                                <select id="swal-combo-item1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white">
+                                    ${singleItems.map(i => `<option value="${i.id}">${i.name} (${formatBRL(i.price)})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-300 block mb-1">Item 2</label>
+                                <select id="swal-combo-item2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white">
+                                    ${singleItems.map((i, idx) => `<option value="${i.id}" ${idx === 1 ? 'selected' : ''}>${i.name} (${formatBRL(i.price)})</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="font-bold text-slate-300 block mb-1">Preço do Combo (R$)</label>
+                                <input id="swal-combo-price" type="number" step="0.01" value="8.50" class="w-full bg-slate-950 border border-purple-500/50 rounded-xl px-3 py-2 text-white font-black">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-300 block mb-1">Válido até</label>
+                                <input id="swal-combo-exp" type="date" value="${getDefaultPromoExpiryStr(7)}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            </div>
+                        </div>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Criar Combo',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#a855f7',
+                preConfirm: () => {
+                    const name = document.getElementById('swal-combo-name').value.trim();
+                    const id1 = document.getElementById('swal-combo-item1').value;
+                    const id2 = document.getElementById('swal-combo-item2').value;
+                    const price = parseFloat(document.getElementById('swal-combo-price').value) || 0;
+                    if (!name || price <= 0) {
+                        Swal.showValidationMessage('Informe o nome e um preço válido para o combo.');
+                        return false;
+                    }
+                    const comboItems = id1 === id2
+                        ? [{ productId: id1, qty: 2 }]
+                        : [{ productId: id1, qty: 1 }, { productId: id2, qty: 1 }];
+                    return { name, price, comboItems, expiresAt: document.getElementById('swal-combo-exp').value };
+                }
+            }).then(res => {
+                if (!res.isConfirmed) return;
+                const origSum = res.value.comboItems.reduce((acc, ci) => {
+                    const p = appState.products.find(x => x.id === ci.productId);
+                    return acc + (p ? Number(p.price) * ci.qty : 0);
+                }, 0);
+                appState.products.push({
+                    id: `combo-${Date.now()}`,
+                    name: res.value.name,
+                    category: 'Combos',
+                    price: res.value.price,
+                    promoOriginalPrice: origSum > res.value.price ? origSum : null,
+                    promoExpiresAt: res.value.expiresAt,
+                    stock: 99,
+                    minStock: 1,
+                    isCombo: true,
+                    comboItems: res.value.comboItems,
+                    icon: 'fa-tags'
+                });
+                saveState();
+                renderStockPage();
+                renderPDVProducts();
+            });
+        }
+
+        function toggleOperatorShift(operatorId) {
+            const op = appState.users.find(u => u.id === operatorId);
+            if (!op) return;
+            const now = new Date();
+            if (op.shiftOpen) {
+                op.shiftOpen = false;
+                op.shiftOpenedAt = null;
+                op.shiftOpenedDate = null;
+                op.shiftOpenedHour = null;
+            } else {
+                op.shiftOpen = true;
+                op.shiftOpenedDate = getTodayStr();
+                op.shiftOpenedHour = now.getHours();
+                op.shiftOpenedAt = `${getTodayStr().split('-').reverse().join('/')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            }
+            saveState();
+            applyRoleUI();
+            renderAdminMonitorPanel();
+        }
+
+        function handleHeaderShiftClick() {
+            const user = getCurrentUser();
+            if (!user) return;
+            if (user.role === 'admin') {
+                appState.adminAuditOperatorId = null;
+                switchTab('pdv');
+                return;
+            }
+            toggleOperatorShift(user.id);
+        }
+
         function renderAdminMonitorPanel() {
             runWeeklyLowDemandCheck(false);
             const today = getTodayStr();
@@ -3658,18 +3354,66 @@
             renderLowDemandPromoCard();
             renderWeeklyScheduleCard();
 
+            const activeFilter = appState.adminMonitorFilter || 'all';
+            const kpiStrip = document.getElementById('admin-kpi-strip');
             const lowerGrid = document.getElementById('admin-lower-cards-grid');
             const secOpsBox = document.getElementById('admin-sec-operators');
             const opsGrid = document.getElementById('admin-operators-monitor-grid');
             const promoCard = document.getElementById('admin-low-demand-promo-card');
             const scheduleCard = document.getElementById('admin-weekly-schedule-card');
+            const critStockCard = document.getElementById('admin-critical-stock-card');
+            const critStockList = document.getElementById('admin-critical-stock-list');
+            const critStockSub = document.getElementById('admin-critical-stock-sub');
+            const liveFinBoard = document.getElementById('pdv-live-financial-board');
+
+            // Atualiza lista do card de Estoque Crítico
+            if (critStockList) {
+                if (!critProducts.length) {
+                    critStockList.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center text-xs text-emerald-400 font-bold"><i class="fa-solid fa-circle-check mr-1.5"></i>Nenhum item com estoque crítico no momento.</div>`;
+                    if (critStockSub) critStockSub.textContent = 'Todos os itens estão acima do mínimo';
+                } else {
+                    if (critStockSub) critStockSub.textContent = `${critProducts.length} item(ns) abaixo ou igual ao estoque mínimo`;
+                    critStockList.innerHTML = critProducts.map(p => {
+                        const isZero = Number(p.stock || 0) <= 0;
+                        return `
+                            <div class="p-2.5 rounded-xl bg-slate-950 border ${isZero ? 'border-red-500/50' : 'border-amber-500/40'} flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] font-bold text-slate-300">${p.category}</span>
+                                    <strong class="text-xs font-black text-white block truncate mt-0.5">${p.name}</strong>
+                                    <span class="text-[10px] ${isZero ? 'text-red-400 font-bold' : 'text-amber-300'}">Atual: ${p.stock} un. • Mínimo: ${p.minStock} un.</span>
+                                </div>
+                                <button type="button" onclick="openQuickRestockModal('${p.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-black shrink-0 transition-all">
+                                    + Repor
+                                </button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // Aplica visibilidade conforme o atalho selecionado no topo
+            if (kpiStrip) kpiStrip.classList.toggle('hidden', activeFilter === 'operators' || activeFilter === 'stock');
+            if (secOpsBox) secOpsBox.classList.toggle('hidden', activeFilter === 'ticket' || activeFilter === 'stock');
+            if (scheduleCard) scheduleCard.classList.toggle('hidden', activeFilter !== 'all' && activeFilter !== 'operators');
+            if (promoCard && (activeFilter === 'operators' || activeFilter === 'stock')) {
+                promoCard.classList.add('hidden');
+            }
+            if (critStockCard) critStockCard.classList.toggle('hidden', activeFilter !== 'stock');
+            if (liveFinBoard) liveFinBoard.classList.toggle('hidden', activeFilter === 'operators' || activeFilter === 'stock');
+
+            if (ticketCard) {
+                ticketCard.classList.toggle('ring-2', activeFilter === 'ticket');
+                ticketCard.classList.toggle('ring-amber-400', activeFilter === 'ticket');
+            }
 
             const visibleCardsCount =
-                1 +
+                (secOpsBox && !secOpsBox.classList.contains('hidden') ? 1 : 0) +
                 (promoCard && !promoCard.classList.contains('hidden') ? 1 : 0) +
-                (scheduleCard && !scheduleCard.classList.contains('hidden') ? 1 : 0);
+                (scheduleCard && !scheduleCard.classList.contains('hidden') ? 1 : 0) +
+                (critStockCard && !critStockCard.classList.contains('hidden') ? 1 : 0);
 
             if (lowerGrid) {
+                lowerGrid.classList.toggle('hidden', visibleCardsCount === 0);
                 lowerGrid.className = visibleCardsCount >= 3
                     ? 'grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch w-full'
                     : visibleCardsCount === 2
@@ -3677,23 +3421,23 @@
                         : 'grid grid-cols-1 gap-4 items-stretch w-full';
             }
 
-            if (secOpsBox) {
-                secOpsBox.className = 'w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-start gap-3 transition-all';
+            if (secOpsBox && !secOpsBox.classList.contains('hidden')) {
+                secOpsBox.className = 'h-full w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3 transition-all';
             }
 
             if (opsGrid) {
-                opsGrid.className = 'grid grid-cols-1 gap-3 items-start flex-1 max-h-[260px] overflow-y-auto pr-1';
+                opsGrid.className = 'grid grid-cols-1 gap-3 items-stretch flex-1 h-[250px] overflow-y-auto pr-1';
                 if (!isTodaySelected) {
                     const opsWithSalesOnDate = allOps.filter(op => completedSelectedDay.some(s => s.operatorId === op.id));
                     if (!opsWithSalesOnDate.length) {
-                        opsGrid.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center text-xs text-slate-500">Nenhum movimento de operador registrado em ${selectedDateBR}.</div>`;
+                        opsGrid.innerHTML = `<div class="h-full p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-center text-xs text-slate-500">Nenhum movimento de operador registrado em ${selectedDateBR}.</div>`;
                     } else {
                         opsGrid.innerHTML = opsWithSalesOnDate.map(op => {
                             const opSales = completedSelectedDay.filter(s => s.operatorId === op.id);
                             const opRev = opSales.reduce((a, s) => a + s.total, 0);
                             const participation = totalDayRev > 0 ? Math.round((opRev / totalDayRev) * 100) : 0;
                             return `
-                                <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+                                <div class="h-full p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between gap-2">
                                     <div class="flex items-center justify-between gap-2">
                                         <div class="flex items-center gap-2.5 min-w-0">
                                             <span class="w-8 h-8 rounded-xl bg-slate-800 text-amber-400 font-black text-xs flex items-center justify-center shrink-0">${getInitials(op.name)}</span>
@@ -3713,40 +3457,88 @@
                         }).join('');
                     }
                 } else if (!activeOps.length) {
-                    opsGrid.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center text-xs text-slate-500">Nenhum caixa aberto no momento (${allOps.length} cadastrado(s)).</div>`;
+                    opsGrid.innerHTML = `<div class="h-full p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-center text-xs text-slate-500">Nenhum caixa aberto no momento (${allOps.length} cadastrado(s)).</div>`;
                 } else {
                     opsGrid.innerHTML = activeOps.map(op => {
                         const opSales = completedSelectedDay.filter(s => s.operatorId === op.id);
                         const opRev = opSales.reduce((a, s) => a + s.total, 0);
-                        const participation = totalDayRev > 0 ? Math.round((opRev / totalDayRev) * 100) : 0;
                         const isOvernightShift = op.shiftOpenedDate && op.shiftOpenedDate < today && (op.shiftOpenedHour || 0) >= 18;
+                        const isHighDemand = Boolean(appState.peakDemandMode || completedSelectedDay.length >= 10);
+
+                        // Cálculo do progresso de Tempo de Trabalho (Abertura do Caixa até o Fim do Turno na Escala)
+                        const now = new Date();
+                        let openTimeObj = null;
+                        if (op.shiftOpenedAt) {
+                            const m = String(op.shiftOpenedAt).match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
+                            if (m) {
+                                openTimeObj = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4]), Number(m[5]), 0);
+                            }
+                        }
+                        if (!openTimeObj) {
+                            const [sh, sm] = String(op.startTime || '07:00').split(':').map(Number);
+                            openTimeObj = new Date(now.getFullYear(), now.getMonth(), now.getDate(), sh || 7, sm || 0, 0);
+                        }
+
+                        const [eh, em] = String(op.endTime || '15:00').split(':').map(Number);
+                        const endTimeObj = new Date(openTimeObj.getFullYear(), openTimeObj.getMonth(), openTimeObj.getDate(), eh || 15, em || 0, 0);
+                        if (endTimeObj <= openTimeObj) {
+                            endTimeObj.setDate(endTimeObj.getDate() + 1);
+                        }
+
+                        const totalShiftMs = Math.max(60000, endTimeObj - openTimeObj);
+                        const elapsedMs = Math.max(0, now - openTimeObj);
+                        const workPct = Math.min(100, Math.max(0, Math.round((elapsedMs / totalShiftMs) * 100)));
+
+                        const openTimeLabel = `${String(openTimeObj.getHours()).padStart(2, '0')}:${String(openTimeObj.getMinutes()).padStart(2, '0')}`;
+                        const endTimeLabel = `${String(endTimeObj.getHours()).padStart(2, '0')}:${String(endTimeObj.getMinutes()).padStart(2, '0')}`;
+
+                        const remainingMins = Math.max(0, Math.ceil((endTimeObj - now) / 60000));
+                        const remHours = Math.floor(remainingMins / 60);
+                        const remMins = remainingMins % 60;
+                        const remainingText = remainingMins <= 0
+                            ? 'Turno concluído'
+                            : (remHours > 0 ? `Falta ${remHours}h ${String(remMins).padStart(2, '0')}m` : `Falta ${remMins}m`);
+
                         return `
-                            <div onclick="enterRemoteOperatorAccess('${op.id}')" title="Clique no card para acessar remotamente o PDV de ${op.name}" class="cursor-pointer p-3.5 rounded-2xl bg-slate-950 hover:bg-slate-900/95 border border-emerald-500/40 hover:border-sky-400 space-y-2.5 transition-all group">
-                                <div class="flex items-center justify-between gap-2">
+                            <div class="h-full p-3.5 rounded-2xl bg-slate-950 border ${isHighDemand ? 'border-orange-500/70 high-demand-card' : 'border-emerald-500/40'} flex flex-col justify-between gap-2.5 transition-all">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
                                     <div class="flex items-center gap-2.5 min-w-0">
                                         <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 font-black text-xs flex items-center justify-center shrink-0">${getInitials(op.name)}</span>
                                         <div class="min-w-0 leading-tight">
-                                            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 group-hover:text-sky-400 block transition-colors">Operador de Caixa • Clique p/ Acesso Remoto</span>
+                                            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 block">Operador de Caixa</span>
                                             <strong class="text-xs sm:text-sm font-black text-white block truncate">${op.name}</strong>
                                         </div>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-black flex items-center gap-1 shrink-0">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>ONLINE
-                                    </span>
+                                    <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+                                        <button type="button" onclick="togglePeakDemandMode()" title="Alternar alerta de Alta Demanda no Quiosque" class="px-2 py-0.5 rounded-full ${isHighDemand ? 'bg-orange-500/20 border border-orange-500/60 text-orange-300 orange-alert-card' : 'bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-orange-300'} text-[10px] font-black flex items-center gap-1 shrink-0 transition-all">
+                                            <span class="relative flex h-2 w-2 shrink-0">
+                                                ${isHighDemand ? '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>' : ''}
+                                                <span class="relative inline-flex rounded-full h-2 w-2 ${isHighDemand ? 'bg-orange-500 shadow-[0_0_8px_#f97316]' : 'bg-slate-500'}"></span>
+                                            </span>
+                                            <i class="fa-solid fa-fire text-[9px] ${isHighDemand ? 'text-orange-400 animate-pulse' : ''}"></i>
+                                            <span>${isHighDemand ? 'ALTA DEMANDA' : 'NORMAL'}</span>
+                                        </button>
+                                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-black flex items-center gap-1 shrink-0">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>ONLINE
+                                        </span>
+                                    </div>
                                 </div>
 
-                                <div class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-emerald-400 font-semibold flex items-center justify-between gap-1.5">
-                                    <span class="truncate"><i class="fa-solid fa-circle-check text-xs mr-1"></i>Aberto (${op.shiftOpenedAt || 'Hoje'})</span>
-                                    ${isOvernightShift ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[9px] font-black shrink-0">TURNO NOTURNO &gt;18h</span>' : ''}
+                                <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800/90 flex items-center justify-between gap-2 text-[11px]">
+                                    <span class="text-emerald-400 font-bold flex items-center gap-1.5 truncate">
+                                        <i class="fa-solid fa-circle-check text-[10px]"></i>
+                                        <span>Aberto (${op.shiftOpenedAt || `${selectedDateBR} 07:05`})</span>
+                                    </span>
+                                    ${isOvernightShift ? '<span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-black shrink-0">TURNO NOTURNO &gt;18h</span>' : ''}
                                 </div>
 
                                 <div class="space-y-1">
-                                    <div class="flex justify-between text-[11px]">
-                                        <span class="text-slate-400">Participação hoje</span>
-                                        <strong class="text-white">${participation}%</strong>
+                                    <div class="flex items-center justify-between text-[11px] gap-2">
+                                        <span class="text-slate-400 truncate">Tempo de trabalho <span class="text-slate-300 font-semibold">(${openTimeLabel} → ${endTimeLabel})</span></span>
+                                        <strong class="${workPct >= 100 ? 'text-amber-400' : 'text-sky-400'} font-black shrink-0">${workPct}% • ${remainingText}</strong>
                                     </div>
                                     <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                                        <div class="h-full bg-emerald-400 rounded-full" style="width: ${participation}%"></div>
+                                        <div class="h-full rounded-full ${workPct >= 100 ? 'bg-amber-400' : 'bg-sky-400'} transition-all" style="width: ${workPct}%"></div>
                                     </div>
                                 </div>
 
@@ -3755,9 +3547,23 @@
                                     <span class="text-[11px] text-slate-400">${opSales.length} venda(s)</span>
                                 </div>
 
-                                <div onclick="event.stopPropagation()" class="grid grid-cols-2 gap-2 pt-1">
-                                    <button type="button" onclick="enterAdminAuditMode('${op.id}')" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">Auditar Caixa →</button>
-                                    <button type="button" onclick="toggleOperatorShift('${op.id}')" class="py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 font-bold text-xs">Fechar Turno</button>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-1">
+                                    <button type="button" onclick="enterAdminAuditMode('${op.id}')" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-[11px] flex items-center justify-center gap-1 transition-all">
+                                        <i class="fa-solid fa-clock-rotate-left text-[10px] text-amber-400"></i>
+                                        <span>Histórico de Vendas</span>
+                                    </button>
+                                    <button type="button" onclick="enterRemoteOperatorAccess('${op.id}')" class="py-2 px-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all">
+                                        <span class="relative flex h-2 w-2 shrink-0">
+                                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                                            <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500 shadow-[0_0_8px_#f97316]"></span>
+                                        </span>
+                                        <i class="fa-solid fa-desktop text-[10px]"></i>
+                                        <span>Acesso Remoto</span>
+                                    </button>
+                                    <button type="button" onclick="toggleOperatorShift('${op.id}')" class="py-2 px-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 font-bold text-[11px] flex items-center justify-center gap-1 transition-all">
+                                        <i class="fa-solid fa-lock text-[10px]"></i>
+                                        <span>Fechar Turno</span>
+                                    </button>
                                 </div>
                             </div>
                         `;
