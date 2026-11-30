@@ -318,6 +318,26 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-5 pt-4">
 
+        <!-- BARRA DE ACESSO REMOTO ATIVO DO GERENTE -->
+        <div id="remote-access-banner" class="hidden mb-4 bg-gradient-to-r from-sky-950/90 via-slate-900 to-sky-950/90 border-2 border-sky-500/60 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg shadow-sky-500/10">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-500/40 text-sky-400 flex items-center justify-center text-base shrink-0">
+                    <i class="fa-solid fa-desktop animate-pulse"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-black uppercase tracking-wider">Acesso Remoto Ativo</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                    </div>
+                    <strong id="remote-access-operator-label" class="text-xs sm:text-sm font-black text-white block truncate mt-0.5">Conectado ao PDV do Operador</strong>
+                </div>
+            </div>
+            <button type="button" onclick="exitRemoteOperatorAccess()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20 shrink-0 transition-all">
+                <i class="fa-solid fa-arrow-rotate-left"></i>
+                <span>Encerrar Acesso • Voltar p/ Gerente</span>
+            </button>
+        </div>
+
         <!-- ============================================================== -->
         <!-- ABA 1: FRENTE DE CAIXA / TORRE DE CONTROLE GERENCIAL           -->
         <!-- ============================================================== -->
@@ -932,6 +952,7 @@
 
         const DEFAULT_STATE = {
             currentUserId: null,
+            remoteFromAdminId: null,
             activeCategory: 'Todos',
             stockCategoryFilter: 'Todos',
             onlyCriticalFilter: false,
@@ -1168,6 +1189,7 @@
 
             const proceedLogin = () => {
                 appState.currentUserId = user.id;
+                appState.remoteFromAdminId = null;
                 appState.adminAuditOperatorId = null;
                 saveState();
                 document.getElementById('login-screen').classList.add('hidden');
@@ -1220,82 +1242,97 @@
 
         function logoutToLoginScreen() {
             appState.currentUserId = null;
+            appState.remoteFromAdminId = null;
             appState.adminAuditOperatorId = null;
             saveState();
             renderLoginScreen();
             document.getElementById('login-screen').classList.remove('hidden');
         }
 
+        function enterRemoteOperatorAccess(operatorId) {
+            const adminUser = getCurrentUser();
+            const targetOp = appState.users.find(u => u.id === operatorId && u.role === 'operator');
+            if (!targetOp) return;
+
+            if (adminUser && adminUser.role === 'admin') {
+                appState.remoteFromAdminId = adminUser.id;
+            }
+            appState.currentUserId = targetOp.id;
+            appState.adminAuditOperatorId = null;
+            saveState();
+
+            applyRoleUI();
+            switchTab('pdv');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'info',
+                title: `Acesso remoto conectado ao caixa de ${targetOp.name}`,
+                background: '#0b1120',
+                color: '#f8fafc',
+                timer: 2200,
+                showConfirmButton: false
+            });
+        }
+
+        function exitRemoteOperatorAccess() {
+            const returnAdminId = appState.remoteFromAdminId || appState.users.find(u => u.role === 'admin')?.id;
+            if (!returnAdminId) return;
+
+            appState.currentUserId = returnAdminId;
+            appState.remoteFromAdminId = null;
+            appState.adminAuditOperatorId = null;
+            saveState();
+
+            applyRoleUI();
+            switchTab('pdv');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function applyRoleUI() {
             const user = getCurrentUser();
             if (!user) return;
             const isAdmin = user.role === 'admin';
+            const isRemoteMode = !isAdmin && Boolean(appState.remoteFromAdminId);
+
+            const remoteBanner = document.getElementById('remote-access-banner');
+            const remoteOpLabel = document.getElementById('remote-access-operator-label');
+            if (remoteBanner) {
+                remoteBanner.classList.toggle('hidden', !isRemoteMode);
+                if (isRemoteMode && remoteOpLabel) {
+                    remoteOpLabel.textContent = `Operando PDV de ${user.name} (${user.shiftOpen ? 'Caixa Aberto' : 'Caixa Fechado'})`;
+                }
+            }
 
             const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             setTxt('header-user-initials', getInitials(user.name));
             setTxt('header-user-name', user.name);
-            setTxt('header-user-sub', isAdmin ? 'Administrador / Gerente' : 'Operador de Caixa');
-            setTxt('header-subtitle', `TECH PEREIRA BH • ${isAdmin ? 'Torre de Controle' : 'Frente de Caixa'}`);
+            setTxt('header-user-sub', isAdmin ? 'Administrador / Gerente' : (isRemoteMode ? 'Acesso Remoto Gerente' : 'Operador de Caixa'));
+            setTxt('header-subtitle', `TECH PEREIRA BH • ${isAdmin ? 'Torre de Controle' : (isRemoteMode ? 'Acesso Remoto ao Caixa' : 'Frente de Caixa')}`);
 
-            // Abas restritas ao administrador
-            ['nav-tab-produtos', 'nav-tab-equipe', 'mob-tab-produtos', 'mob-tab-equipe'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.toggle('hidden', !isAdmin);
-            });
-            document.querySelectorAll('.subtab-btn').forEach(btn => {
-                const t = btn.getAttribute('data-subtab');
-                if (t !== 'pdv') btn.classList.toggle('hidden', !isAdmin);
-            });
-
-            // Botão Normal / Alta Demanda: visível SOMENTE para o Administrador / Gerente
-            const demandBtn = document.getElementById('header-demand-btn');
-            const demandDot = document.getElementById('header-demand-dot');
-            const demandTxt = document.getElementById('header-demand-text');
-            if (demandBtn) {
-                if (isAdmin) {
-                    demandBtn.classList.remove('hidden');
-                    demandBtn.disabled = false;
-                    if (appState.peakDemandMode) {
-                        demandBtn.className = 'px-3 py-2 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/50 text-orange-300 text-xs font-bold flex items-center gap-2 transition-all';
-                        if (demandDot) demandDot.className = 'w-2 h-2 rounded-full bg-orange-400 pulse-dot';
-                        if (demandTxt) demandTxt.textContent = 'Alta Demanda';
-                    } else {
-                        demandBtn.className = 'px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-2 transition-all';
-                        if (demandDot) demandDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                        if (demandTxt) demandTxt.textContent = 'Normal';
-                    }
-                } else {
-                    demandBtn.classList.add('hidden');
-                    demandBtn.disabled = true;
-                }
-            }
-
-            // Botão Abrir / Fechar Caixa no topo e no mobile
             const shiftBtn = document.getElementById('header-shift-btn');
             const shiftDot = document.getElementById('header-shift-dot');
             const shiftTxt = document.getElementById('header-shift-text');
-            const mobShiftBtn = document.getElementById('mob-shift-btn');
             const mobShiftTxt = document.getElementById('mob-shift-text');
+
             if (shiftBtn) {
                 if (isAdmin) {
-                    const activeCount = appState.users.filter(u => u.role === 'operator' && u.shiftOpen).length;
-                    shiftBtn.className = 'px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-2 transition-all';
+                    shiftBtn.className = 'px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 text-xs font-bold flex items-center gap-2 transition-all';
+                    if (shiftDot) shiftDot.className = 'w-2 h-2 rounded-full bg-amber-400 pulse-dot';
+                    if (shiftTxt) shiftTxt.textContent = 'Torre Gerencial';
+                    if (mobShiftTxt) mobShiftTxt.textContent = 'Gerente';
+                } else if (user.shiftOpen) {
+                    shiftBtn.className = 'px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-bold flex items-center gap-2 transition-all';
                     if (shiftDot) shiftDot.className = 'w-2 h-2 rounded-full bg-emerald-400 pulse-dot';
-                    if (shiftTxt) shiftTxt.textContent = `${activeCount} Caixa(s) Aberto(s)`;
-                    if (mobShiftBtn) mobShiftBtn.classList.add('hidden');
+                    if (shiftTxt) shiftTxt.textContent = 'Fechar Caixa';
+                    if (mobShiftTxt) mobShiftTxt.textContent = 'Fechar';
                 } else {
-                    if (mobShiftBtn) mobShiftBtn.classList.remove('hidden');
-                    if (user.shiftOpen) {
-                        shiftBtn.className = 'px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-400 text-xs font-bold flex items-center gap-2 transition-all';
-                        if (shiftDot) shiftDot.className = 'w-2 h-2 rounded-full bg-red-400 pulse-dot';
-                        if (shiftTxt) shiftTxt.textContent = 'Fechar Caixa';
-                        if (mobShiftTxt) mobShiftTxt.textContent = 'Fechar';
-                    } else {
-                        shiftBtn.className = 'px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 text-xs font-bold flex items-center gap-2 transition-all';
-                        if (shiftDot) shiftDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                        if (shiftTxt) shiftTxt.textContent = 'Abrir Caixa';
-                        if (mobShiftTxt) mobShiftTxt.textContent = 'Abrir';
-                    }
+                    shiftBtn.className = 'px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 text-xs font-bold flex items-center gap-2 transition-all';
+                    if (shiftDot) shiftDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                    if (shiftTxt) shiftTxt.textContent = 'Abrir Caixa';
+                    if (mobShiftTxt) mobShiftTxt.textContent = 'Abrir';
                 }
             }
 
@@ -2562,7 +2599,7 @@
                             </div>
                             ${!isAdmin ? `
                                 <div class="grid grid-cols-7 gap-1 text-center">
-                                    ${DAY_NAMES_SHORT.map((d, idx) => `<span class="py-1 rounded text-[9px] font-black ${(!u.restrictSchedule || days.includes(idx)) ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-950 text-slate-600'}">${d}</span>`).join('')}
+                                    ${DAY_NAMES_SHORT.map((d, idx) => `<span class="py-1 rounded text-[9px] font-black ${(!u.restrictSchedule || days.includes(idx)) ? 'bg-sky-500/20 text-sky-300' : 'bg-red-500/20 border border-red-500/30 text-red-400'}">${d}</span>`).join('')}
                                 </div>
                             ` : ''}
                         </div>
@@ -3454,7 +3491,7 @@
                             ${DAY_NAMES_SHORT.map((d, idx) => {
                                 const activeDay = !op.restrictSchedule || days.includes(idx);
                                 const isToday = idx === todayIdx;
-                                return `<span class="py-1 rounded text-[9px] font-black ${activeDay ? (isToday ? 'bg-sky-500 text-slate-950' : 'bg-sky-500/15 text-sky-300') : 'bg-slate-900 text-slate-600'}">${d}</span>`;
+                                return `<span class="py-1 rounded text-[9px] font-black ${activeDay ? (isToday ? 'bg-sky-500 text-slate-950' : 'bg-sky-500/15 text-sky-300') : 'bg-red-500/20 border border-red-500/30 text-red-400'}">${d}</span>`;
                             }).join('')}
                         </div>
                     </div>
@@ -3684,12 +3721,12 @@
                         const participation = totalDayRev > 0 ? Math.round((opRev / totalDayRev) * 100) : 0;
                         const isOvernightShift = op.shiftOpenedDate && op.shiftOpenedDate < today && (op.shiftOpenedHour || 0) >= 18;
                         return `
-                            <div class="p-3.5 rounded-2xl bg-slate-950 border border-emerald-500/40 space-y-2.5">
+                            <div onclick="enterRemoteOperatorAccess('${op.id}')" title="Clique no card para acessar remotamente o PDV de ${op.name}" class="cursor-pointer p-3.5 rounded-2xl bg-slate-950 hover:bg-slate-900/95 border border-emerald-500/40 hover:border-sky-400 space-y-2.5 transition-all group">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-2.5 min-w-0">
                                         <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 font-black text-xs flex items-center justify-center shrink-0">${getInitials(op.name)}</span>
                                         <div class="min-w-0 leading-tight">
-                                            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 block">Operador de Caixa</span>
+                                            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 group-hover:text-sky-400 block transition-colors">Operador de Caixa • Clique p/ Acesso Remoto</span>
                                             <strong class="text-xs sm:text-sm font-black text-white block truncate">${op.name}</strong>
                                         </div>
                                     </div>
@@ -3718,7 +3755,7 @@
                                     <span class="text-[11px] text-slate-400">${opSales.length} venda(s)</span>
                                 </div>
 
-                                <div class="grid grid-cols-2 gap-2 pt-1">
+                                <div onclick="event.stopPropagation()" class="grid grid-cols-2 gap-2 pt-1">
                                     <button type="button" onclick="enterAdminAuditMode('${op.id}')" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">Auditar Caixa →</button>
                                     <button type="button" onclick="toggleOperatorShift('${op.id}')" class="py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 font-bold text-xs">Fechar Turno</button>
                                 </div>
