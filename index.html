@@ -9,13 +9,20 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
             background-color: #060913;
             color: #f8fafc;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        .digital-clock-font {
+            font-family: 'Orbitron', monospace;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.08em;
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
         }
 
         /* Custom Scrollbar */
@@ -245,7 +252,7 @@
     <header class="sticky top-0 z-30 bg-[#080d1a]/95 backdrop-blur-md border-b border-slate-800/90 px-3 sm:px-5 py-2.5">
         <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-2">
             <!-- Logo e Nome -->
-            <div class="flex items-center gap-2.5 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0 shrink-0">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 text-base sm:text-lg shadow-md shadow-amber-500/20 shrink-0">
                     <i class="fa-solid fa-mug-hot"></i>
                 </div>
@@ -255,6 +262,32 @@
                         <span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[9px] font-extrabold uppercase">DEMO</span>
                     </div>
                     <p id="header-subtitle" class="text-[11px] text-slate-400 truncate">TECH PEREIRA BH • Gestão</p>
+                </div>
+            </div>
+
+            <!-- Relógio Digital e Data Local Centralizado no Espaço Vazio (Operador de Caixa) -->
+            <div id="operator-center-clock-wrap" class="hidden md:flex flex-1 items-center justify-center px-3">
+                <div class="inline-flex items-center gap-3 lg:gap-4 px-4 py-1.5 rounded-2xl bg-slate-900/90 border border-slate-800/90 shadow-inner">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-[11px] shrink-0">
+                            <i class="fa-solid fa-user-check"></i>
+                        </span>
+                        <span id="operator-live-greeting" class="text-xs lg:text-sm font-bold text-slate-100 whitespace-nowrap">Boa noite, João</span>
+                    </div>
+
+                    <span class="h-4 w-px bg-slate-800 shrink-0"></span>
+
+                    <div class="flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-950/90 border border-amber-500/30">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot shrink-0"></span>
+                        <span id="operator-live-time" class="digital-clock-font text-sm lg:text-base font-extrabold text-amber-400 whitespace-nowrap">--:--:--</span>
+                    </div>
+
+                    <span class="h-4 w-px bg-slate-800 shrink-0"></span>
+
+                    <div class="flex items-center gap-1.5 text-slate-300">
+                        <i class="fa-regular fa-calendar text-amber-400 text-xs shrink-0"></i>
+                        <span id="operator-live-date" class="text-xs lg:text-sm font-semibold text-slate-200 whitespace-nowrap">--/--/----</span>
+                    </div>
                 </div>
             </div>
 
@@ -312,6 +345,19 @@
             <button onclick="switchTab('pdv')" data-subtab="pdv" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 shrink-0">Frente de Caixa</button>
             <button onclick="switchTab('produtos')" data-subtab="produtos" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 shrink-0">Produtos & Estoque</button>
             <button onclick="switchTab('equipe')" data-subtab="equipe" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 shrink-0">Equipe</button>
+        </div>
+
+        <!-- Faixa Compacta de Relógio Digital & Data Local no Mobile (Operador de Caixa) -->
+        <div id="operator-mobile-clock-bar" class="hidden md:hidden mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px] px-1">
+            <span class="inline-flex items-center gap-1.5 font-bold text-slate-100 truncate">
+                <i class="fa-solid fa-user-check text-amber-400 text-[10px]"></i>
+                <span id="operator-mobile-live-greeting" class="truncate">Boa noite, João</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-slate-950 border border-amber-500/30 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+                <span id="operator-mobile-live-time" class="digital-clock-font font-extrabold text-amber-400">--:--:--</span>
+            </span>
+            <span id="operator-mobile-live-date" class="font-semibold text-slate-300 truncate">--/--/----</span>
         </div>
     </header>
 
@@ -887,6 +933,50 @@
                     </div>
                 </div>
 
+                <!-- Configuração da Maquininha de Cartão -->
+                <div class="pt-3 border-t border-slate-800 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-xs font-black uppercase tracking-wider text-sky-400"><i class="fa-solid fa-credit-card mr-1.5"></i>Configuração da Maquininha de Cartão</h4>
+                            <p class="text-[11px] text-slate-400">Defina a operadora, o modo de integração (POS Sem Fio ou SmartPOS) e o terminal ativo.</p>
+                        </div>
+                        <button type="button" onclick="testCardTerminalConnection()" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto transition-all">
+                            <i class="fa-solid fa-wifi"></i>
+                            <span>Testar Terminal</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div>
+                            <label class="font-bold text-slate-300 block mb-1">Modo de Operação</label>
+                            <select id="rule-card-mode" class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-3 py-2 text-white outline-none">
+                                <option value="independent">POS Sem Fio (Manual / Lado a Lado)</option>
+                                <option value="smartpos">SmartPOS Integrada (Envio Automático)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-300 block mb-1">Operadora / Modelo</label>
+                            <select id="rule-card-provider" class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-3 py-2 text-white outline-none">
+                                <option value="PagBank (Moderninha / Smart)">PagBank (Moderninha / Smart)</option>
+                                <option value="Stone (POS / Smart P2)">Stone (POS / Smart P2)</option>
+                                <option value="Mercado Pago (Point / Smart)">Mercado Pago (Point / Smart)</option>
+                                <option value="Ton (T1 / T2 / T3 Smart)">Ton (T1 / T2 / T3 Smart)</option>
+                                <option value="SumUp (Top / On / Solo)">SumUp (Top / On / Solo)</option>
+                                <option value="Cielo (POS / LIO)">Cielo (POS / LIO)</option>
+                                <option value="Rede / Getnet">Rede / Getnet</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-300 block mb-1">Serial / ID do Terminal</label>
+                            <input id="rule-card-serial" type="text" placeholder="Ex.: SN-98451200" class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-3 py-2 text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-300 block mb-1">Token / Chave API (SmartPOS)</label>
+                            <input id="rule-card-token" type="password" placeholder="Opcional p/ SmartPOS" class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-3 py-2 text-white outline-none">
+                        </div>
+                    </div>
+                </div>
+
                 <div class="flex justify-end pt-1">
                     <button onclick="saveSecurityRules()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 transition-all">
                         <i class="fa-solid fa-floppy-disk"></i>
@@ -936,6 +1026,7 @@
     <script>
         const STORAGE_KEY = 'pdv_quiosque_tech_pereira_v1';
         const DAY_NAMES_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        const DAY_NAMES_FULL = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
 
         function getTodayStr() {
             const d = new Date();
@@ -999,7 +1090,11 @@
                 maxOperatorRefund: 5,
                 ticketModestMin: 15,
                 ticketHighMin: 25,
-                pixKey: '12.345.678/0001-99'
+                pixKey: '12.345.678/0001-99',
+                cardMode: 'independent',
+                cardProvider: 'PagBank (Moderninha / Smart)',
+                cardSerial: 'POS-01',
+                cardToken: ''
             },
             users: [
                 {
@@ -1171,6 +1266,86 @@
             return appState.users.find(u => u.id === appState.currentUserId) || null;
         }
 
+        function switchTab(tabName) {
+            const user = getCurrentUser();
+            const isAdmin = user && user.role === 'admin';
+            const allowedTabs = isAdmin ? ['pdv', 'produtos', 'relatorios', 'equipe'] : ['pdv'];
+            const targetTab = allowedTabs.includes(tabName) ? tabName : 'pdv';
+
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.toggle('hidden', sec.id !== `view-${targetTab}`);
+            });
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const isActive = btn.id === `nav-tab-${targetTab}`;
+                btn.className = isActive
+                    ? 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all bg-amber-500 text-slate-950'
+                    : 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-slate-800';
+            });
+
+            document.querySelectorAll('.subtab-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-subtab') === targetTab;
+                btn.className = isActive
+                    ? 'subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 shrink-0'
+                    : 'subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 shrink-0';
+            });
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-mobtab') === targetTab;
+                btn.className = isActive
+                    ? 'mob-nav-btn flex flex-col items-center gap-0.5 text-[10px] font-bold text-amber-400'
+                    : 'mob-nav-btn flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400';
+            });
+
+            if (targetTab === 'pdv') {
+                if (isAdmin && !appState.adminAuditOperatorId) {
+                    renderAdminMonitorPanel();
+                } else {
+                    renderPDVProducts();
+                    renderCart();
+                    renderRealtimeSalesHistory();
+                }
+            } else if (targetTab === 'produtos') {
+                renderStockPage();
+            } else if (targetTab === 'relatorios') {
+                populateReportOperatorSelect();
+                const repDateEl = document.getElementById('report-filter-date');
+                if (repDateEl && !repDateEl.value) repDateEl.value = appState.adminSelectedDate || getTodayStr();
+                renderReports();
+            } else if (targetTab === 'equipe') {
+                renderUsersGrid();
+                const r = appState.rules || {};
+                const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+                setVal('rule-min-sangria', r.minSangria ?? 10);
+                setVal('rule-max-sangria', r.maxSangria ?? 500);
+                setVal('rule-max-op-refund', r.maxOperatorRefund ?? 5);
+                setVal('rule-ticket-modest', r.ticketModestMin ?? 15);
+                setVal('rule-ticket-high', r.ticketHighMin ?? 25);
+                setVal('rule-pix-key', r.pixKey || '');
+                setVal('rule-card-mode', r.cardMode || 'independent');
+                setVal('rule-card-provider', r.cardProvider || 'PagBank (Moderninha / Smart)');
+                setVal('rule-card-serial', r.cardSerial || '');
+                setVal('rule-card-token', r.cardToken || '');
+            }
+        }
+
+        function resetDemoData() {
+            localStorage.removeItem(STORAGE_KEY);
+            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveState();
+            logoutToLoginScreen();
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'Dados de demonstração restaurados!',
+                background: '#0b1120',
+                color: '#f8fafc',
+                timer: 2000,
+                showConfirmButton: false
+            });
+        }
+
         // =========================================================================
         // LOGIN, PERFIS, TURNO & NAVEGAÇÃO
         // =========================================================================
@@ -1330,6 +1505,17 @@
             const tabletNav = document.getElementById('header-tablet-nav');
             const mobTabProdutos = document.getElementById('mob-tab-produtos');
             const mobTabEquipe = document.getElementById('mob-tab-equipe');
+            const opClockWrap = document.getElementById('operator-center-clock-wrap');
+            const opMobClockBar = document.getElementById('operator-mobile-clock-bar');
+
+            if (opClockWrap) {
+                opClockWrap.classList.toggle('hidden', isAdmin);
+                opClockWrap.classList.toggle('md:flex', !isAdmin);
+            }
+            if (opMobClockBar) {
+                opMobClockBar.classList.toggle('hidden', isAdmin);
+            }
+            updateClockBRT();
 
             if (mainNav) {
                 mainNav.classList.toggle('hidden', !isAdmin);
@@ -1424,41 +1610,270 @@
             updateMobileFloatingCartBar();
         }
 
-        function switchTab(tabName) {
-            const user = getCurrentUser();
-            const isAdmin = user && user.role === 'admin';
-            if ((!isAdmin && tabName !== 'pdv') || tabName === 'relatorios') tabName = 'pdv';
+        function toggleCriticalFilter() {
+            appState.onlyCriticalFilter = !appState.onlyCriticalFilter;
+            const btn = document.getElementById('pdv-critical-toggle');
+            if (btn) {
+                btn.className = appState.onlyCriticalFilter
+                    ? 'px-3.5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500 text-xs font-black text-amber-300 flex items-center justify-center gap-2 shrink-0 transition-all'
+                    : 'px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/40 text-xs font-bold text-slate-300 flex items-center justify-center gap-2 shrink-0 transition-all';
+            }
+            renderPDVProducts();
+        }
 
-            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
-            const target = document.getElementById(`view-${tabName}`);
-            if (target) target.classList.remove('hidden');
+        function setPDVCategory(cat) {
+            appState.activeCategory = cat;
+            renderPDVProducts();
+        }
 
-            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-                const active = btn.id === `nav-tab-${tabName}`;
-                btn.className = active
-                    ? 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all bg-amber-500 text-slate-950'
-                    : 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-slate-800';
+        function renderPDVProducts() {
+            const pillsEl = document.getElementById('pdv-category-pills');
+            const gridEl = document.getElementById('pdv-product-grid');
+            if (!pillsEl || !gridEl) return;
+
+            const categories = ['Todos', ...new Set(appState.products.map(p => p.category))];
+            pillsEl.innerHTML = categories.map(c => {
+                const active = appState.activeCategory === c;
+                return `<button type="button" onclick="setPDVCategory('${c}')" class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all ${active ? 'bg-amber-500 text-slate-950' : 'bg-slate-950 border border-slate-800 text-slate-300 hover:text-white'}">${c}</button>`;
+            }).join('');
+
+            const query = (document.getElementById('pdv-search-input')?.value || '').trim().toLowerCase();
+            const filtered = appState.products.filter(p => {
+                const effStock = getEffectiveProductStock(p);
+                if (appState.activeCategory !== 'Todos' && p.category !== appState.activeCategory) return false;
+                if (appState.onlyCriticalFilter && (p.isCombo || effStock > p.minStock)) return false;
+                if (query && !p.name.toLowerCase().includes(query) && !p.category.toLowerCase().includes(query)) return false;
+                return true;
             });
 
-            if (tabName === 'pdv') {
-                applyRoleUI();
-                renderPDVProducts();
-                renderCart();
-                renderRealtimeSalesHistory();
-                if (isAdmin) renderAdminMonitorPanel();
-            } else if (tabName === 'produtos') {
-                renderStockPage();
-            } else if (tabName === 'equipe') {
-                renderUsersGrid();
-                const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-                setVal('rule-min-sangria', appState.rules.minSangria);
-                setVal('rule-max-sangria', appState.rules.maxSangria);
-                setVal('rule-max-op-refund', appState.rules.maxOperatorRefund);
-                setVal('rule-ticket-modest', appState.rules.ticketModestMin ?? 15);
-                setVal('rule-ticket-high', appState.rules.ticketHighMin ?? 25);
-                setVal('rule-pix-key', appState.rules.pixKey);
+            if (!filtered.length) {
+                gridEl.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-slate-900/80 border border-slate-800 text-center text-xs text-slate-400">Nenhum produto encontrado para o filtro atual.</div>`;
+                return;
+            }
+
+            gridEl.innerHTML = filtered.map(p => {
+                const effStock = getEffectiveProductStock(p);
+                const isOut = effStock <= 0;
+                const isCrit = !p.isCombo && effStock > 0 && effStock <= p.minStock;
+                const hasPromo = p.promoOriginalPrice && Number(p.promoOriginalPrice) > Number(p.price);
+
+                return `
+                    <button type="button" onclick="addToCart('${p.id}')" ${isOut ? 'disabled' : ''} class="text-left p-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800/90 border ${isOut ? 'border-red-500/40 opacity-50 cursor-not-allowed' : hasPromo ? 'border-emerald-500/60 promo-pulse-green' : isCrit ? 'border-amber-500/50' : 'border-slate-800 hover:border-amber-500/40'} flex flex-col justify-between gap-2.5 transition-all">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-9 h-9 rounded-xl ${hasPromo ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'} flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid ${p.icon || 'fa-mug-hot'}"></i>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isOut ? 'bg-red-500/20 text-red-400' : isCrit ? 'bg-amber-500/15 text-amber-400' : 'bg-slate-800 text-slate-300'}">
+                                ${isOut ? 'Esgotado' : `${effStock} un.`}
+                            </span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-slate-400 block">${p.category}</span>
+                            <strong class="text-xs sm:text-sm font-black text-white line-clamp-2 leading-snug mt-0.5">${p.name}</strong>
+                        </div>
+                        <div class="pt-1 border-t border-slate-800/80 flex items-baseline justify-between gap-1">
+                            <div>
+                                ${hasPromo ? `<span class="text-[10px] text-slate-400 line-through block">${formatBRL(p.promoOriginalPrice)}</span>` : ''}
+                                <strong class="text-sm sm:text-base font-black text-emerald-400">${formatBRL(p.price)}</strong>
+                            </div>
+                            <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function addToCart(productId) {
+            const user = getCurrentUser();
+            if (user && user.role === 'operator' && !user.shiftOpen) {
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'warning',
+                    title: 'Abra o caixa antes de registrar vendas!',
+                    background: '#0b1120',
+                    color: '#f8fafc',
+                    timer: 2200,
+                    showConfirmButton: false
+                });
+                return;
+            }
+
+            const prod = appState.products.find(p => p.id === productId);
+            if (!prod) return;
+            const maxStock = getEffectiveProductStock(prod);
+            if (maxStock <= 0) return;
+
+            appState.cart = appState.cart || [];
+            const existing = appState.cart.find(c => c.productId === productId);
+            if (existing) {
+                if (existing.qty >= maxStock) {
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'warning',
+                        title: `Limite de estoque atingido (${maxStock} un.)`,
+                        background: '#0b1120',
+                        color: '#f8fafc',
+                        timer: 1800,
+                        showConfirmButton: false
+                    });
+                    return;
+                }
+                existing.qty += 1;
+            } else {
+                appState.cart.push({
+                    productId: prod.id,
+                    name: prod.name,
+                    price: Number(prod.price || 0),
+                    qty: 1
+                });
+            }
+            saveState();
+            renderCart();
+        }
+
+        function updateCartItemQty(productId, delta) {
+            appState.cart = appState.cart || [];
+            const idx = appState.cart.findIndex(c => c.productId === productId);
+            if (idx === -1) return;
+
+            const prod = appState.products.find(p => p.id === productId);
+            const maxStock = prod ? getEffectiveProductStock(prod) : 999;
+            const nextQty = appState.cart[idx].qty + delta;
+
+            if (nextQty <= 0) {
+                appState.cart.splice(idx, 1);
+            } else if (nextQty <= maxStock) {
+                appState.cart[idx].qty = nextQty;
+            }
+            saveState();
+            renderCart();
+        }
+
+        function clearCart() {
+            appState.cart = [];
+            saveState();
+            renderCart();
+        }
+
+        function renderCart() {
+            const listEl = document.getElementById('cart-items-list');
+            const totalEl = document.getElementById('cart-total-display');
+            const checkoutBtn = document.getElementById('btn-open-checkout');
+            const items = appState.cart || [];
+            const total = items.reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 0)), 0);
+
+            if (totalEl) totalEl.textContent = formatBRL(total);
+            if (checkoutBtn) checkoutBtn.disabled = items.length === 0;
+
+            if (listEl) {
+                if (!items.length) {
+                    listEl.innerHTML = `<div class="p-5 rounded-xl bg-slate-950 border border-slate-800 text-center text-xs text-slate-500">Toque nos produtos ao lado para montar o pedido.</div>`;
+                } else {
+                    listEl.innerHTML = items.map(it => `
+                        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2 text-xs">
+                            <div class="min-w-0">
+                                <strong class="text-white font-bold block truncate">${it.name}</strong>
+                                <span class="text-[11px] text-slate-400">${formatBRL(it.price)} un. • Sub: <strong class="text-emerald-400">${formatBRL(it.price * it.qty)}</strong></span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="updateCartItemQty('${it.productId}', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-black">-</button>
+                                <span class="w-6 text-center font-black text-white">${it.qty}</span>
+                                <button type="button" onclick="updateCartItemQty('${it.productId}', 1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-black">+</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
             }
             updateMobileFloatingCartBar();
+        }
+
+        function updateMobileFloatingCartBar() {
+            const bar = document.getElementById('mobile-floating-cart-bar');
+            if (!bar) return;
+            const user = getCurrentUser();
+            const isAdmin = user && user.role === 'admin' && !appState.adminAuditOperatorId;
+            const items = appState.cart || [];
+            const qty = items.reduce((acc, it) => acc + Number(it.qty || 0), 0);
+            const total = items.reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 0)), 0);
+
+            if (isAdmin || qty === 0) {
+                bar.classList.add('hidden');
+                return;
+            }
+            bar.classList.remove('hidden');
+            const qtyEl = document.getElementById('mobile-float-qty');
+            const totEl = document.getElementById('mobile-float-total');
+            if (qtyEl) qtyEl.textContent = String(qty);
+            if (totEl) totEl.textContent = formatBRL(total);
+        }
+
+        function openMobileCartReviewModal() {
+            const card = document.getElementById('current-order-card');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function openCheckoutModal() {
+            const items = appState.cart || [];
+            if (!items.length) return;
+            const total = Number(items.reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 0)), 0).toFixed(2));
+            const cardModeLabel = (appState.rules?.cardMode === 'smartpos')
+                ? `${appState.rules?.cardProvider || 'SmartPOS'} (Envio Automático)`
+                : `${appState.rules?.cardProvider || 'POS Sem Fio'} (Lado a Lado)`;
+
+            Swal.fire({
+                background: '#0b1120',
+                color: '#f8fafc',
+                width: 420,
+                padding: '1.35rem',
+                customClass: { popup: 'rounded-3xl border border-slate-800 shadow-2xl' },
+                html: `
+                    <div class="text-left space-y-3.5 text-xs">
+                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+                            <div>
+                                <h3 class="text-base font-black text-white">Finalizar Venda</h3>
+                                <span class="text-[11px] text-slate-400">Selecione a forma de pagamento</span>
+                            </div>
+                            <button type="button" onclick="Swal.close()" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-950 border border-emerald-500/40 rounded-2xl p-3.5 flex items-center justify-between">
+                            <span class="text-slate-300 font-bold">Total a Receber</span>
+                            <strong class="text-2xl font-black text-emerald-400">${formatBRL(total)}</strong>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="openCashPaymentModal(${total})" class="p-3.5 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-black text-xs flex items-center gap-2 transition-all">
+                                <i class="fa-solid fa-money-bill-wave text-sm"></i>
+                                <span>Dinheiro</span>
+                            </button>
+                            <button type="button" onclick="openPixPaymentModal(${total})" class="p-3.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-black text-xs flex items-center gap-2 transition-all">
+                                <i class="fa-solid fa-qrcode text-sm"></i>
+                                <span>Pix QR Code</span>
+                            </button>
+                            <button type="button" onclick="startCardPaymentFlow('Débito', ${total})" class="p-3.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-black text-xs flex items-center gap-2 transition-all">
+                                <i class="fa-solid fa-credit-card text-sm"></i>
+                                <span>Débito</span>
+                            </button>
+                            <button type="button" onclick="startCardPaymentFlow('Crédito', ${total})" class="p-3.5 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 font-black text-xs flex items-center gap-2 transition-all">
+                                <i class="fa-regular fa-credit-card text-sm"></i>
+                                <span>Crédito</span>
+                            </button>
+                        </div>
+
+                        <div class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+                            <span>Terminal ativo:</span>
+                            <strong class="text-sky-300">${cardModeLabel}</strong>
+                        </div>
+                    </div>
+                `,
+                showConfirmButton: false
+            });
         }
 
         function handleHeaderUserClick() {
@@ -1607,309 +2022,77 @@
             appState.rules.ticketModestMin = parseFloat(document.getElementById('rule-ticket-modest').value) || 15;
             appState.rules.ticketHighMin = parseFloat(document.getElementById('rule-ticket-high').value) || 25;
             appState.rules.pixKey = document.getElementById('rule-pix-key').value.trim() || '12.345.678/0001-99';
+            appState.rules.cardMode = document.getElementById('rule-card-mode')?.value || 'independent';
+            appState.rules.cardProvider = document.getElementById('rule-card-provider')?.value || 'PagBank (Moderninha / Smart)';
+            appState.rules.cardSerial = document.getElementById('rule-card-serial')?.value.trim() || '';
+            appState.rules.cardToken = document.getElementById('rule-card-token')?.value.trim() || '';
             saveState();
             renderAdminMonitorPanel();
-            Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Regras salvas com sucesso!', background: '#0b1120', color: '#f8fafc', timer: 2000, showConfirmButton: false });
+            Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Regras e maquininha salvas!', background: '#0b1120', color: '#f8fafc', timer: 2000, showConfirmButton: false });
         }
 
-        function resetDemoData() {
-            localStorage.removeItem(STORAGE_KEY);
-            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-            saveState();
-            logoutToLoginScreen();
-        }
-
-        // =========================================================================
-        // FUNÇÕES OPERACIONAIS (PDV, CARRINHO, CHECKOUT, MONITOR GERENCIAL, ESTOQUE)
-        // =========================================================================
-        function updateMobileFloatingCartBar() {
-            const bar = document.getElementById('mobile-floating-cart-bar');
-            if (!bar) return;
-            const user = getCurrentUser();
-            const isOperator = user && user.role !== 'admin';
-            const pdvVisible = !document.getElementById('view-pdv')?.classList.contains('hidden');
-            const totalQty = (appState.cart || []).reduce((acc, item) => acc + item.qty, 0);
-            const totalVal = (appState.cart || []).reduce((acc, item) => acc + item.qty * item.price, 0);
-
-            if (isOperator && pdvVisible && totalQty > 0) {
-                bar.classList.remove('hidden');
-                const qtyEl = document.getElementById('mobile-float-qty');
-                const totEl = document.getElementById('mobile-float-total');
-                if (qtyEl) qtyEl.textContent = totalQty;
-                if (totEl) totEl.textContent = formatBRL(totalVal);
-            } else {
-                bar.classList.add('hidden');
-            }
-        }
-
-        function toggleCriticalFilter() {
-            appState.onlyCriticalFilter = !appState.onlyCriticalFilter;
-            const btn = document.getElementById('pdv-critical-toggle');
-            if (btn) {
-                btn.className = appState.onlyCriticalFilter
-                    ? 'px-3.5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500 text-xs font-bold text-amber-300 flex items-center justify-center gap-2 shrink-0 transition-all'
-                    : 'px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/40 text-xs font-bold text-slate-300 flex items-center justify-center gap-2 shrink-0 transition-all';
-            }
-            renderPDVProducts();
-        }
-
-        function setPDVCategory(cat) {
-            appState.activeCategory = cat;
-            renderPDVProducts();
-        }
-
-        function getPromoExpirationPulseClass(promoExpiresAt) {
-            if (!promoExpiresAt) return 'promo-pulse-green';
-            const today = new Date(`${getTodayStr()}T00:00:00`);
-            const exp = new Date(`${promoExpiresAt}T00:00:00`);
-            const diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
-            if (diffDays <= 1) return 'promo-pulse-red';
-            if (diffDays <= 3) return 'promo-pulse-yellow';
-            return 'promo-pulse-green';
-        }
-
-        function renderPDVProducts() {
-            const pillsEl = document.getElementById('pdv-category-pills');
-            const gridEl = document.getElementById('pdv-product-grid');
-            if (!pillsEl || !gridEl) return;
-
-            const cats = ['Todos', ...new Set(appState.products.map(p => p.category))];
-            pillsEl.innerHTML = cats.map(c => {
-                const active = appState.activeCategory === c;
-                return `<button onclick="setPDVCategory('${c}')" class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all ${active ? 'bg-amber-500 text-slate-950' : 'bg-slate-950 border border-slate-800 text-slate-300 hover:text-white'}">${c}</button>`;
-            }).join('');
-
-            const query = (document.getElementById('pdv-search-input')?.value || '').trim().toLowerCase();
-            const filtered = appState.products
-                .filter(p => {
-                    const effStock = getEffectiveProductStock(p);
-                    const matchCat = appState.activeCategory === 'Todos' || p.category === appState.activeCategory;
-                    const matchQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-                    const matchCrit = !appState.onlyCriticalFilter || (!p.isCombo && effStock <= p.minStock);
-                    return matchCat && matchQuery && matchCrit;
-                })
-                .sort((a, b) => {
-                    const aPromo = Boolean(a.isCombo || (a.promoOriginalPrice && a.promoOriginalPrice > a.price));
-                    const bPromo = Boolean(b.isCombo || (b.promoOriginalPrice && b.promoOriginalPrice > b.price));
-                    return Number(bPromo) - Number(aPromo);
-                });
-
-            gridEl.innerHTML = filtered.map(p => {
-                const effStock = getEffectiveProductStock(p);
-                const outOfStock = effStock <= 0;
-                const isCrit = !p.isCombo && effStock > 0 && effStock <= p.minStock;
-                const hasPromo = Boolean(p.isCombo || (p.promoOriginalPrice && p.promoOriginalPrice > p.price));
-                const discountPct = (p.promoOriginalPrice && p.promoOriginalPrice > p.price)
-                    ? Math.round(((p.promoOriginalPrice - p.price) / p.promoOriginalPrice) * 100)
-                    : 0;
-                const pulseClass = hasPromo ? getPromoExpirationPulseClass(p.promoExpiresAt) : '';
-                const comboDesc = (p.isCombo && Array.isArray(p.comboItems))
-                    ? p.comboItems.map(ci => {
-                        const comp = appState.products.find(x => x.id === ci.productId);
-                        return `${ci.qty}x ${comp ? comp.name : 'Item'}`;
-                    }).join(' + ')
-                    : '';
-
-                return `
-                    <button type="button" onclick="addToCart('${p.id}')" ${outOfStock ? 'disabled' : ''} class="text-left bg-slate-900 border ${hasPromo ? `border-emerald-500/70 ${pulseClass}` : isCrit ? 'border-amber-500/60' : 'border-slate-800 hover:border-amber-500/50'} ${outOfStock ? 'opacity-45 cursor-not-allowed' : 'active:scale-[0.98]'} rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 transition-all">
-                        <div class="space-y-2">
-                            ${hasPromo ? `
-                                <div class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between gap-1 text-[10px] font-black">
-                                    <span class="text-emerald-400"><i class="fa-solid fa-tag mr-1"></i>PROMO${discountPct > 0 ? ` -${discountPct}%` : ''}</span>
-                                    ${p.promoExpiresAt ? `<span class="text-amber-300">até ${formatShortDateBR(p.promoExpiresAt)}</span>` : ''}
-                                </div>
-                            ` : ''}
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="w-9 h-9 rounded-xl ${p.isCombo ? 'bg-purple-500/20 text-purple-300' : 'bg-slate-800 text-amber-400'} flex items-center justify-center text-sm shrink-0">
-                                    <i class="fa-solid ${p.icon || 'fa-box'}"></i>
-                                </span>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${outOfStock ? 'bg-red-500/20 text-red-400' : isCrit ? 'bg-amber-500/15 text-amber-400' : 'bg-slate-800 text-slate-300'}">
-                                    ${outOfStock ? 'Esgotado' : `${effStock} un.`}
-                                </span>
-                            </div>
-                            <div>
-                                <span class="text-[10px] font-bold text-slate-400 block">${p.category}</span>
-                                <strong class="text-xs sm:text-sm font-black text-white leading-snug block mt-0.5">${p.name}</strong>
-                                ${comboDesc ? `<p class="text-[10px] text-slate-400 leading-tight mt-1">${comboDesc}</p>` : ''}
-                            </div>
-                        </div>
-                        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                            <div class="flex-1 text-center">
-                                ${p.promoOriginalPrice && p.promoOriginalPrice > p.price ? `<span class="text-[10px] text-slate-400 line-through block">${formatBRL(p.promoOriginalPrice)}</span>` : ''}
-                                <strong class="text-sm sm:text-base font-black text-emerald-400 block">${formatBRL(p.price)}</strong>
-                            </div>
-                            <span class="w-8 h-8 rounded-xl bg-slate-800 text-amber-400 flex items-center justify-center text-xs font-black shrink-0">
-                                <i class="fa-solid fa-plus"></i>
-                            </span>
-                        </div>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function addToCart(productId) {
-            const user = getCurrentUser();
-            if (user && user.role === 'operator' && !user.shiftOpen) {
-                Swal.fire({
-                    toast: true,
-                    position: 'top-end',
-                    icon: 'warning',
-                    title: 'Abra o caixa antes de registrar vendas!',
-                    background: '#0b1120',
-                    color: '#f8fafc',
-                    timer: 2200,
-                    showConfirmButton: false
-                });
-                return;
-            }
-
-            const prod = appState.products.find(p => p.id === productId);
-            if (!prod) return;
-
-            const effStock = getEffectiveProductStock(prod);
-            const existing = (appState.cart || []).find(c => c.productId === productId);
-            const currentQty = existing ? existing.qty : 0;
-
-            if (currentQty + 1 > effStock) {
-                Swal.fire({
-                    toast: true,
-                    position: 'top-end',
-                    icon: 'warning',
-                    title: 'Estoque insuficiente para este item!',
-                    background: '#0b1120',
-                    color: '#f8fafc',
-                    timer: 1800,
-                    showConfirmButton: false
-                });
-                return;
-            }
-
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                appState.cart.push({
-                    productId: prod.id,
-                    name: prod.name,
-                    price: Number(prod.price),
-                    qty: 1
-                });
-            }
-            saveState();
-            renderCart();
-        }
-
-        function updateCartQty(productId, delta) {
-            const idx = (appState.cart || []).findIndex(c => c.productId === productId);
-            if (idx === -1) return;
-            const item = appState.cart[idx];
-            const prod = appState.products.find(p => p.id === productId);
-            const maxStock = prod ? getEffectiveProductStock(prod) : 999;
-
-            const nextQty = item.qty + delta;
-            if (nextQty <= 0) {
-                appState.cart.splice(idx, 1);
-            } else if (nextQty <= maxStock) {
-                item.qty = nextQty;
-            }
-            saveState();
-            renderCart();
-        }
-
-        function clearCart() {
-            appState.cart = [];
-            saveState();
-            renderCart();
-        }
-
-        function renderCart() {
-            const listEl = document.getElementById('cart-items-list');
-            const totalEl = document.getElementById('cart-total-display');
-            const checkoutBtn = document.getElementById('btn-open-checkout');
-            if (!listEl || !totalEl) return;
-
-            const cart = appState.cart || [];
-            const total = cart.reduce((acc, it) => acc + it.price * it.qty, 0);
-            totalEl.textContent = formatBRL(total);
-            if (checkoutBtn) checkoutBtn.disabled = cart.length === 0;
-
-            if (!cart.length) {
-                listEl.innerHTML = `<div class="p-5 rounded-xl bg-slate-950 border border-slate-800 text-center text-xs text-slate-500">Toque nos produtos ao lado para montar o pedido.</div>`;
-            } else {
-                listEl.innerHTML = cart.map(it => `
-                    <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2 text-xs">
-                        <div class="min-w-0">
-                            <strong class="text-white font-bold block truncate">${it.name}</strong>
-                            <span class="text-[11px] text-emerald-400 font-bold">${formatBRL(it.price * it.qty)}</span>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="updateCartQty('${it.productId}', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-black">-</button>
-                            <span class="w-6 text-center font-black text-white">${it.qty}</span>
-                            <button type="button" onclick="updateCartQty('${it.productId}', 1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-black">+</button>
-                        </div>
-                    </div>
-                `).join('');
-            }
-            updateMobileFloatingCartBar();
-        }
-
-        function openMobileCartReviewModal() {
-            openCheckoutModal();
-        }
-
-        function openCheckoutModal() {
-            const cart = appState.cart || [];
-            if (!cart.length) return;
-            const total = Number(cart.reduce((acc, it) => acc + it.price * it.qty, 0).toFixed(2));
-            const totalItems = cart.reduce((acc, it) => acc + it.qty, 0);
+        function testCardTerminalConnection() {
+            const mode = document.getElementById('rule-card-mode')?.value || appState.rules.cardMode || 'independent';
+            const provider = document.getElementById('rule-card-provider')?.value || appState.rules.cardProvider || 'PagBank';
+            const serial = document.getElementById('rule-card-serial')?.value.trim() || 'POS-01';
+            const modeLabel = mode === 'smartpos' ? 'SmartPOS Integrada (Envio Automático)' : 'POS Sem Fio (Lado a Lado)';
 
             Swal.fire({
                 background: '#0b1120',
                 color: '#f8fafc',
-                width: 420,
+                width: 390,
                 padding: '1.35rem',
-                customClass: { popup: 'rounded-3xl border border-slate-800 shadow-2xl' },
+                customClass: { popup: 'rounded-3xl border border-sky-500/40 shadow-2xl' },
                 html: `
-                    <div class="text-left space-y-3.5">
-                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-base">
-                                    <i class="fa-solid fa-cash-register"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-base font-black text-white">Finalizar Venda</h3>
-                                    <span class="text-[11px] text-slate-400">Selecione a forma de pagamento</span>
-                                </div>
-                            </div>
-                            <button type="button" onclick="Swal.close()" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center">
-                                <i class="fa-solid fa-xmark text-xs"></i>
-                            </button>
+                    <div class="text-center space-y-3 text-xs">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl mx-auto">
+                            <i class="fa-solid fa-circle-check"></i>
                         </div>
-
-                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total a Pagar</span>
-                                <span class="text-xs text-slate-400">${totalItems} item(ns)</span>
-                            </div>
-                            <strong class="text-2xl font-black text-emerald-400">${formatBRL(total)}</strong>
+                        <h3 class="text-base font-black text-white">Terminal Configurado!</h3>
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-left space-y-1">
+                            <div class="flex justify-between"><span class="text-slate-400">Operadora:</span><strong class="text-white">${provider}</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Modo:</span><strong class="text-sky-400">${modeLabel}</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Terminal / Serial:</span><strong class="text-amber-400">${serial}</strong></div>
                         </div>
+                    </div>
+                `,
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#10b981'
+            });
+        }
 
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button" onclick="openCashPaymentModal(${total})" class="p-3.5 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-black text-xs flex items-center gap-2 transition-all">
-                                <i class="fa-solid fa-money-bill-wave"></i>
-                                <span>Dinheiro</span>
-                            </button>
-                            <button type="button" onclick="openPixPaymentModal(${total})" class="p-3.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-black text-xs flex items-center gap-2 transition-all">
-                                <i class="fa-solid fa-qrcode"></i>
-                                <span>Pix</span>
-                            </button>
-                            <button type="button" onclick="finalizeSaleWithMethod('Débito', ${total}, ${total}, 0)" class="p-3.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-black text-xs flex items-center gap-2 transition-all">
-                                <i class="fa-solid fa-credit-card"></i>
-                                <span>Débito</span>
-                            </button>
-                            <button type="button" onclick="finalizeSaleWithMethod('Crédito', ${total}, ${total}, 0)" class="p-3.5 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 font-black text-xs flex items-center gap-2 transition-all">
-                                <i class="fa-regular fa-credit-card"></i>
-                                <span>Crédito</span>
-                            </button>
+        function startCardPaymentFlow(method, total) {
+            const mode = appState.rules?.cardMode || 'independent';
+            const provider = appState.rules?.cardProvider || 'Maquininha';
+            const serial = appState.rules?.cardSerial || 'POS-01';
+
+            if (mode !== 'smartpos') {
+                finalizeSaleWithMethod(method, total, total, 0);
+                return;
+            }
+
+            Swal.fire({
+                background: '#0b1120',
+                color: '#f8fafc',
+                width: 400,
+                padding: '1.4rem',
+                customClass: { popup: 'rounded-3xl border border-sky-500/40 shadow-2xl' },
+                html: `
+                    <div class="text-center space-y-3.5 text-xs">
+                        <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/40 text-sky-400 flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-credit-card animate-pulse"></i>
+                        </div>
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-black uppercase">${provider} • ${serial}</span>
+                            <h3 class="text-base font-black text-white mt-2">Aguardando Cartão (${method})</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Valor enviado para a maquininha: <strong class="text-emerald-400 text-sm">${formatBRL(total)}</strong></p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-[11px] text-slate-300">
+                            <i class="fa-solid fa-wifi text-sky-400 mr-1.5 animate-ping"></i>Peça ao cliente para aproximar ou inserir o cartão na maquininha.
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button type="button" onclick="openCheckoutModal()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">Cancelar</button>
+                            <button type="button" onclick="finalizeSaleWithMethod('${method}', ${total}, ${total}, 0)" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">Confirmar Aprovação</button>
                         </div>
                     </div>
                 `,
@@ -2144,16 +2327,13 @@
                             </div>
                         </div>
 
-                        <div class="flex flex-col items-center justify-center bg-white rounded-2xl p-3.5">
-                            <div id="pix-qrcode-container" class="flex items-center justify-center"></div>
+                        <div class="bg-white rounded-2xl p-4 flex flex-col items-center justify-center">
+                            <div id="pix-qrcode-container"></div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-2.5 pt-1">
-                            <button type="button" onclick="openCheckoutModal()" class="py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">← Voltar</button>
-                            <button type="button" onclick="finalizeSaleWithMethod('Pix', ${total}, ${total}, 0)" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20">
-                                <i class="fa-solid fa-check"></i>
-                                <span>Pix Recebido</span>
-                            </button>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button type="button" onclick="openCheckoutModal()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">← Voltar</button>
+                            <button type="button" onclick="finalizeSaleWithMethod('Pix', ${total}, ${total}, 0)" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">Confirmar Pix Pago</button>
                         </div>
                     </div>
                 `,
@@ -5219,9 +5399,40 @@
         function updateClockBRT() {
             checkDailyRollover();
             const now = new Date();
-            const txt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-            const el = document.getElementById('login-clock-brt');
-            if (el) el.textContent = txt;
+            const hours = now.getHours();
+            const hh = String(hours).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            const timeShort = `${hh}:${mm}`;
+            const timeFull = `${hh}:${mm}:${ss}`;
+
+            const dayNameFull = DAY_NAMES_FULL[now.getDay()] || '';
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mo = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+            const dateFull = `${dd}/${mo}/${yyyy} • ${dayNameFull}`;
+
+            const greetingPrefix = hours < 12 ? 'Bom dia' : hours < 18 ? 'Boa tarde' : 'Boa noite';
+            const user = getCurrentUser();
+            const firstName = user ? String(user.name || '').trim().split(/\s+/)[0] : 'Operador';
+            const greetingText = `${greetingPrefix}, ${firstName}`;
+
+            const loginClockEl = document.getElementById('login-clock-brt');
+            if (loginClockEl) loginClockEl.textContent = timeShort;
+
+            const opGreetEl = document.getElementById('operator-live-greeting');
+            const opTimeEl = document.getElementById('operator-live-time');
+            const opDateEl = document.getElementById('operator-live-date');
+            const opMobGreetEl = document.getElementById('operator-mobile-live-greeting');
+            const opMobTimeEl = document.getElementById('operator-mobile-live-time');
+            const opMobDateEl = document.getElementById('operator-mobile-live-date');
+
+            if (opGreetEl) opGreetEl.textContent = greetingText;
+            if (opTimeEl) opTimeEl.textContent = timeFull;
+            if (opDateEl) opDateEl.textContent = dateFull;
+            if (opMobGreetEl) opMobGreetEl.textContent = greetingText;
+            if (opMobTimeEl) opMobTimeEl.textContent = timeFull;
+            if (opMobDateEl) opMobDateEl.textContent = dateFull;
         }
 
         function initPDVSystem() {
@@ -5243,7 +5454,7 @@
             updateClockBRT();
             if (!window._clockIntervalStarted) {
                 window._clockIntervalStarted = true;
-                setInterval(updateClockBRT, 30000);
+                setInterval(updateClockBRT, 1000);
             }
             renderLoginScreen();
 
